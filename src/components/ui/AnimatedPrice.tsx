@@ -5,7 +5,7 @@ import { formatPrice } from '../../lib/format'
 /** A price that counts smoothly to its new value. */
 export function AnimatedPrice({ value, className }: { value: number; className?: string }) {
   const mv = useMotionValue(value)
-  const text = useTransform(mv, (v) => formatPrice(Math.round(v * 100) / 100))
+  const text = useTransform(mv, (v) => formatPrice(Math.round(v)))
   useEffect(() => {
     const controls = animate(mv, value, { duration: 0.5, ease: 'easeOut' })
     return () => controls.stop()

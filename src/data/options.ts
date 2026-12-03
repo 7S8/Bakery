@@ -22,7 +22,9 @@ import type {
   TierCount,
 } from '../types'
 
-export const CURRENCY = 'USD'
+export const CURRENCY = 'RUB'
+/** Prices are always written the Russian way: 5 500 ₽. */
+export const PRICE_LOCALE = 'ru-RU'
 export const LOCALE = 'en-US'
 
 export interface Option<T extends string | number> {
@@ -44,8 +46,8 @@ export interface Swatch {
 
 export const SHAPES: Option<ShapeId>[] = [
   { id: 'round', label: 'Round', description: 'Timeless and elegant', price: 0 },
-  { id: 'square', label: 'Square', description: 'Clean, modern lines', price: 6 },
-  { id: 'heart', label: 'Heart', description: 'Romantic vintage style', price: 12 },
+  { id: 'square', label: 'Square', description: 'Clean, modern lines', price: 500 },
+  { id: 'heart', label: 'Heart', description: 'Romantic vintage style', price: 1000 },
 ]
 
 export interface SizeOption extends Option<SizeId> {
@@ -56,19 +58,19 @@ export interface SizeOption extends Option<SizeId> {
 }
 
 export const SIZES: SizeOption[] = [
-  { id: 'small', label: 'Petite', description: 'Intimate celebrations', price: 48, diameterCm: 15, servings: 8, tierFactor: 0.8 },
-  { id: 'medium', label: 'Classic', description: 'Our most loved size', price: 68, diameterCm: 20, servings: 14, tierFactor: 1 },
-  { id: 'large', label: 'Grand', description: 'For a crowd', price: 92, diameterCm: 25, servings: 22, tierFactor: 1.25 },
+  { id: 'small', label: 'Petite', description: 'Intimate celebrations', price: 3900, diameterCm: 15, servings: 8, tierFactor: 0.8 },
+  { id: 'medium', label: 'Classic', description: 'Our most loved size', price: 5500, diameterCm: 20, servings: 14, tierFactor: 1 },
+  { id: 'large', label: 'Grand', description: 'For a crowd', price: 7500, diameterCm: 25, servings: 22, tierFactor: 1.25 },
 ]
 
 export const TIERS: Option<TierCount>[] = [
   { id: 1, label: 'One tier', description: 'Simple & chic', price: 0 },
-  { id: 2, label: 'Two tiers', description: 'A statement cake', price: 42 },
-  { id: 3, label: 'Three tiers', description: 'The showstopper', price: 76 },
+  { id: 2, label: 'Two tiers', description: 'A statement cake', price: 3400 },
+  { id: 3, label: 'Three tiers', description: 'The showstopper', price: 6200 },
 ]
 
 /** Price of the 2nd and 3rd tier before the size factor is applied. */
-export const EXTRA_TIER_PRICES = [42, 34]
+export const EXTRA_TIER_PRICES = [3400, 2800]
 /** Extra servings that the 2nd and 3rd tier add, relative to the base size. */
 export const EXTRA_TIER_SERVINGS = [0.6, 0.35]
 
@@ -81,11 +83,11 @@ export interface FlavorOption extends Option<FlavorId> {
 export const FLAVORS: FlavorOption[] = [
   { id: 'vanilla-berries', label: 'Vanilla Berries', description: 'Vanilla sponge, mixed-berry jelly, white chocolate cheesecake, vanilla cream', price: 0, allergens: 'milk, eggs, gluten' },
   { id: 'black-forest', label: 'Black Forest', description: 'Chocolate sponge, cherry confit, milk chocolate cheesecake, chocolate cream', price: 0, allergens: 'milk, eggs, gluten, gelatine' },
-  { id: 'nutella', label: 'Nutella', description: 'Chocolate sponge, crunchy chocolate layer, rich Nutella cream', price: 2, allergens: 'milk, eggs, gluten, hazelnuts, soy' },
-  { id: 'banana-caramel', label: 'Banana Caramel', description: 'Banana sponge, salted caramel with fresh banana, chocolate crunch, vanilla cream', price: 3, allergens: 'milk, eggs, gluten, gelatine' },
-  { id: 'snickers', label: 'Snickers', description: 'Chocolate sponge, vanilla cheesecake, salted peanut caramel, caramel cream', price: 4, allergens: 'milk, eggs, gluten, peanuts, gelatine' },
-  { id: 'tropical', label: 'Tropical', description: 'Coconut sponge, mango–passion fruit jelly with pineapple, coconut crunch and cream', price: 4, allergens: 'milk, eggs, gluten, coconut, gelatine' },
-  { id: 'pistachio-raspberry', label: 'Pistachio Raspberry', description: 'Pistachio sponge, raspberry jelly, pistachio cheesecake, pistachio cream', price: 8, allergens: 'milk, eggs, gluten, pistachios' },
+  { id: 'nutella', label: 'Nutella', description: 'Chocolate sponge, crunchy chocolate layer, rich Nutella cream', price: 150, allergens: 'milk, eggs, gluten, hazelnuts, soy' },
+  { id: 'banana-caramel', label: 'Banana Caramel', description: 'Banana sponge, salted caramel with fresh banana, chocolate crunch, vanilla cream', price: 250, allergens: 'milk, eggs, gluten, gelatine' },
+  { id: 'snickers', label: 'Snickers', description: 'Chocolate sponge, vanilla cheesecake, salted peanut caramel, caramel cream', price: 300, allergens: 'milk, eggs, gluten, peanuts, gelatine' },
+  { id: 'tropical', label: 'Tropical', description: 'Coconut sponge, mango–passion fruit jelly with pineapple, coconut crunch and cream', price: 300, allergens: 'milk, eggs, gluten, coconut, gelatine' },
+  { id: 'pistachio-raspberry', label: 'Pistachio Raspberry', description: 'Pistachio sponge, raspberry jelly, pistachio cheesecake, pistachio cream', price: 650, allergens: 'milk, eggs, gluten, pistachios' },
 ]
 
 /** Sponge colour shown through a semi-naked finish. */
@@ -121,7 +123,7 @@ export const CAKE_COLORS: Swatch[] = [
 ]
 
 /** Surcharge for a colour that is not one of the standard swatches. */
-export const CUSTOM_COLOR_PRICE = 5
+export const CUSTOM_COLOR_PRICE = 400
 
 /* ------------------------------------------------------------------ */
 /* Step 3 — Frosting & cream                                           */
@@ -130,20 +132,20 @@ export const CUSTOM_COLOR_PRICE = 5
 /** Frosting styles are priced per tier. */
 export const FROSTING_STYLES: Option<FrostingStyleId>[] = [
   { id: 'smooth', label: 'Smooth', description: 'Sharp edges, satin finish', price: 0 },
-  { id: 'combed', label: 'Combed', description: 'Fine textured lines', price: 4 },
-  { id: 'palette', label: 'Palette knife', description: 'Soft rustic strokes', price: 6 },
-  { id: 'ruffles', label: 'Buttercream ruffles', description: 'Layered piped petals', price: 14 },
+  { id: 'combed', label: 'Combed', description: 'Fine textured lines', price: 300 },
+  { id: 'palette', label: 'Palette knife', description: 'Soft rustic strokes', price: 500 },
+  { id: 'ruffles', label: 'Buttercream ruffles', description: 'Layered piped petals', price: 1100 },
   { id: 'semi-naked', label: 'Semi-naked', description: 'Sponge peeks through', price: 0 },
 ]
 
 /** Piped borders are priced per tier and per edge. */
 export const BORDER_STYLES: Option<BorderStyleId>[] = [
   { id: 'none', label: 'None', description: 'Let the cake speak', price: 0 },
-  { id: 'shell', label: 'Shell', description: 'Classic piped shells', price: 5 },
-  { id: 'beads', label: 'Cream beads', description: 'Delicate round dots', price: 4 },
-  { id: 'ruffle', label: 'Frill', description: 'Soft ruffled edge', price: 7 },
-  { id: 'rosettes', label: 'Rosettes', description: 'Swirled cream roses', price: 8 },
-  { id: 'lambeth', label: 'Vintage Lambeth', description: 'Shells with garland swags', price: 15 },
+  { id: 'shell', label: 'Shell', description: 'Classic piped shells', price: 400 },
+  { id: 'beads', label: 'Cream beads', description: 'Delicate round dots', price: 300 },
+  { id: 'ruffle', label: 'Frill', description: 'Soft ruffled edge', price: 550 },
+  { id: 'rosettes', label: 'Rosettes', description: 'Swirled cream roses', price: 650 },
+  { id: 'lambeth', label: 'Vintage Lambeth', description: 'Shells with garland swags', price: 1200 },
 ]
 
 export const PIPING_COLORS: Swatch[] = [
@@ -163,9 +165,9 @@ export const PIPING_COLORS: Swatch[] = [
 /** Coatings are priced per tier. */
 export const COATINGS: Option<CoatingTypeId>[] = [
   { id: 'none', label: 'Icing only', description: 'Keep your chosen colours', price: 0 },
-  { id: 'drip', label: 'Chocolate drip', description: 'Glossy ganache drips', price: 10 },
-  { id: 'ganache', label: 'Full ganache', description: 'Mirror chocolate coat', price: 16 },
-  { id: 'cream', label: 'Whipped cream', description: 'Light cloud of cream', price: 8 },
+  { id: 'drip', label: 'Chocolate drip', description: 'Glossy ganache drips', price: 800 },
+  { id: 'ganache', label: 'Full ganache', description: 'Mirror chocolate coat', price: 1300 },
+  { id: 'cream', label: 'Whipped cream', description: 'Light cloud of cream', price: 650 },
 ]
 
 export const CHOCOLATE_COLORS: Swatch[] = [
@@ -186,7 +188,7 @@ export const CREAM_COLORS: Swatch[] = [
 /** Textured finish surcharge, per tier, only when a coating is selected. */
 export const FINISHES: Option<FinishId>[] = [
   { id: 'smooth', label: 'Smooth', description: 'Glossy & polished', price: 0 },
-  { id: 'textured', label: 'Textured', description: 'Velvet, hand-worked', price: 4 },
+  { id: 'textured', label: 'Textured', description: 'Velvet, hand-worked', price: 300 },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -201,18 +203,18 @@ export interface DecorationOption extends Option<DecorationId> {
 }
 
 export const DECORATIONS: DecorationOption[] = [
-  { id: 'cherries', category: 'classic', label: 'Cherries', description: 'Glazed cherries on top', price: 9 },
-  { id: 'cream-crown', category: 'classic', label: 'Cream crown', description: 'Piped swirls on the top edge', price: 8 },
-  { id: 'ribbon', category: 'classic', label: 'Satin ribbon', description: 'Around every tier', price: 4, perTier: true, colorKey: 'ribbon' },
-  { id: 'bow', category: 'classic', label: 'Bow', description: 'A sweet satin bow', price: 6, colorKey: 'ribbon' },
-  { id: 'pearls', category: 'classic', label: 'Sugar pearls', description: 'Draped pearl strands', price: 6, perTier: true, colorKey: 'pearls' },
-  { id: 'flowers', category: 'classic', label: 'Sugar roses', description: 'Hand-made flower cascade', price: 18, colorKey: 'flowers' },
-  { id: 'sprinkles', category: 'classic', label: 'Sprinkles', description: 'Confetti on every surface', price: 5, colorKey: 'sprinkles' },
-  { id: 'strawberries', category: 'ornaments', label: 'Strawberries', description: 'Fresh, hand-picked', price: 10 },
-  { id: 'macarons', category: 'ornaments', label: 'Macarons', description: 'Three French macarons', price: 14 },
-  { id: 'butterflies', category: 'ornaments', label: 'Butterflies', description: 'Wafer paper butterflies', price: 12, colorKey: 'butterflies' },
-  { id: 'gold-leaf', category: 'ornaments', label: 'Gold leaf', description: 'Edible 24k flakes', price: 11 },
-  { id: 'topper', category: 'ornaments', label: 'Heart topper', description: 'Golden acrylic topper', price: 15 },
+  { id: 'cherries', category: 'classic', label: 'Cherries', description: 'Glazed cherries on top', price: 700 },
+  { id: 'cream-crown', category: 'classic', label: 'Cream crown', description: 'Piped swirls on the top edge', price: 650 },
+  { id: 'ribbon', category: 'classic', label: 'Satin ribbon', description: 'Around every tier', price: 300, perTier: true, colorKey: 'ribbon' },
+  { id: 'bow', category: 'classic', label: 'Bow', description: 'A sweet satin bow', price: 500, colorKey: 'ribbon' },
+  { id: 'pearls', category: 'classic', label: 'Sugar pearls', description: 'Draped pearl strands', price: 500, perTier: true, colorKey: 'pearls' },
+  { id: 'flowers', category: 'classic', label: 'Sugar roses', description: 'Hand-made flower cascade', price: 1450, colorKey: 'flowers' },
+  { id: 'sprinkles', category: 'classic', label: 'Sprinkles', description: 'Confetti on every surface', price: 400, colorKey: 'sprinkles' },
+  { id: 'strawberries', category: 'ornaments', label: 'Strawberries', description: 'Fresh, hand-picked', price: 800 },
+  { id: 'macarons', category: 'ornaments', label: 'Macarons', description: 'Three French macarons', price: 1100 },
+  { id: 'butterflies', category: 'ornaments', label: 'Butterflies', description: 'Wafer paper butterflies', price: 950, colorKey: 'butterflies' },
+  { id: 'gold-leaf', category: 'ornaments', label: 'Gold leaf', description: 'Edible 24k flakes', price: 900 },
+  { id: 'topper', category: 'ornaments', label: 'Heart topper', description: 'Golden acrylic topper', price: 1200 },
 ]
 
 export const DECORATION_COLORS: Record<DecorationColorKey, Swatch[]> = {
@@ -261,7 +263,7 @@ export const SPRINKLE_PALETTES: Record<string, string[]> = {
 /* Step 6 — Final touches                                              */
 /* ------------------------------------------------------------------ */
 
-export const INSCRIPTION_PRICE = 6
+export const INSCRIPTION_PRICE = 500
 export const INSCRIPTION_MAX_LENGTH = 28
 
 export const INSCRIPTION_COLORS: Swatch[] = [
@@ -287,24 +289,24 @@ export const INSCRIPTION_PLACEMENTS: { id: InscriptionPlacement; label: string }
 /** Candle prices: per candle for classic & gold, per digit for number candles. */
 export const CANDLES: Option<CandleType>[] = [
   { id: 'none', label: 'No candles', description: 'Keep it clean', price: 0 },
-  { id: 'classic', label: 'Striped', description: 'Classic birthday candles', price: 0.75 },
-  { id: 'gold', label: 'Tall gold', description: 'Elegant tapered candles', price: 1.5 },
-  { id: 'number', label: 'Number', description: 'Celebrate the age', price: 4.5 },
+  { id: 'classic', label: 'Striped', description: 'Classic birthday candles', price: 60 },
+  { id: 'gold', label: 'Tall gold', description: 'Elegant tapered candles', price: 120 },
+  { id: 'number', label: 'Number', description: 'Celebrate the age', price: 350 },
 ]
 export const MAX_CANDLES = 12
 
 export const EXTRAS: Option<ExtraId>[] = [
-  { id: 'sparkler', label: 'Sparkler', description: 'A golden fountain sparkler', price: 4 },
-  { id: 'shimmer', label: 'Edible shimmer', description: 'Pearlescent glitter dust', price: 7 },
-  { id: 'gift-box', label: 'Luxury gift box', description: 'Ribboned boutique box', price: 9 },
-  { id: 'card', label: 'Greeting card', description: 'Hand-written message', price: 3 },
+  { id: 'sparkler', label: 'Sparkler', description: 'A golden fountain sparkler', price: 300 },
+  { id: 'shimmer', label: 'Edible shimmer', description: 'Pearlescent glitter dust', price: 550 },
+  { id: 'gift-box', label: 'Luxury gift box', description: 'Ribboned boutique box', price: 700 },
+  { id: 'card', label: 'Greeting card', description: 'Hand-written message', price: 250 },
 ]
 
 /* ------------------------------------------------------------------ */
 /* Ordering                                                            */
 /* ------------------------------------------------------------------ */
 
-export const DELIVERY_FEE = 12
+export const DELIVERY_FEE = 950
 /** Minimum number of days between ordering and the collection date. */
 export const LEAD_TIME_DAYS = 2
 export const TIME_SLOTS = ['10:00 – 12:00', '12:00 – 14:00', '14:00 – 16:00', '16:00 – 18:00']

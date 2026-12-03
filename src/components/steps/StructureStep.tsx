@@ -61,7 +61,7 @@ export function StructureStep({ design, dispatch }: StepProps) {
               onClick={() => dispatch({ type: 'patch', patch: { tiers: tier.id } })}
               label={t(tier.label)}
               description={t(tier.description)}
-              price={Math.round(tier.price * (SIZES.find((s) => s.id === design.size)?.tierFactor ?? 1) * 100) / 100}
+              price={Math.round((tier.price * (SIZES.find((s) => s.id === design.size)?.tierFactor ?? 1)) / 10) * 10}
               visual={<CakeThumb design={{ ...design, tiers: tier.id }} />}
             />
           ))}

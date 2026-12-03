@@ -37,7 +37,7 @@ export function CustomerForm({ value, onChange, errors, showErrors, onBlur }: Pr
           <input {...props('name')} autoComplete="name" placeholder={t('Ana Rose')} onChange={(e) => onChange({ name: e.target.value })} />
         </Field>
         <Field label={t('Phone number')} k="phone" error={err('phone')}>
-          <input {...props('phone')} type="tel" autoComplete="tel" inputMode="tel" placeholder="+1 555 010 2030" onChange={(e) => onChange({ phone: e.target.value })} />
+          <input {...props('phone')} type="tel" autoComplete="tel" inputMode="tel" placeholder={t('+1 555 010 2030')} onChange={(e) => onChange({ phone: e.target.value })} />
         </Field>
       </div>
       <Field label={t('Email')} optional k="email" error={err('email')}>
