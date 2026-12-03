@@ -21,7 +21,11 @@ export function OrderConfirmation({ order, onClose, onNewDesign, onViewOrders }:
             <CloseButton onClick={onClose} />
           </div>
           <div className="-mt-4 mx-auto h-56 w-56 sm:h-64 sm:w-64">
-            <CakePreview design={order.design} className="h-full w-full" title={t('Your ordered cake')} />
+            {order.cake ? (
+              <img src={`${import.meta.env.BASE_URL}${order.cake.photo}`} alt={t('Your ordered cake')} className="h-full w-full object-contain p-4 mix-blend-multiply" />
+            ) : (
+              <CakePreview design={order.design} className="h-full w-full" title={t('Your ordered cake')} />
+            )}
           </div>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">
             {order.status === 'sent' ? t('Order received') : t('Order saved')}

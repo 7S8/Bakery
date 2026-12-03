@@ -6,7 +6,8 @@ import { CakeThumb } from '../preview/Thumbs'
 import { CloseButton, Modal } from '../ui/Modal'
 import { DesignSummary } from './DesignSummary'
 import { PriceBreakdown } from './PriceBreakdown'
-import { LOCALES, useLang } from '../../i18n'
+import { allergens, LOCALES, useLang, useT } from '../../i18n'
+import { FLAVORS } from '../../data/options'
 
 interface Props {
   open: boolean
@@ -41,7 +42,11 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
             <article key={o.id} className="overflow-hidden rounded-xl border border-sand-100 bg-white shadow-soft">
               <button type="button" onClick={() => setExpanded(isOpen ? null : o.id)} aria-expanded={isOpen} className="flex w-full items-center gap-3 p-3 text-left">
                 <div className="h-20 w-20 shrink-0 rounded-xl bg-sand-50">
-                  <CakeThumb design={o.design} />
+                  {o.cake ? (
+                    <img src={`${import.meta.env.BASE_URL}${o.cake.photo}`} alt="" className="h-full w-full object-contain p-1.5 mix-blend-multiply" />
+                  ) : (
+                    <CakeThumb design={o.design} />
+                  )}
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs text-ink-500">{o.id}</p>
@@ -54,7 +59,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
               </button>
               {isOpen && (
                 <div className="space-y-4 border-t border-sand-100 p-4">
-                  <DesignSummary design={o.design} />
+                  {o.cake ? <CakeSummary order={o} /> : <DesignSummary design={o.design} />}
                   <PriceBreakdown pricing={o.pricing} animated={false} />
                   {o.customer.comments && <p className="rounded-xl bg-cream-200 p-3 text-sm text-ink-700">“{o.customer.comments}”</p>}
                   <div className="flex gap-2">
@@ -72,5 +77,26 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
         })}
       </div>
     </Modal>
+  )
+}
+
+/** What was ordered from the catalogue: the cake and its filling. */
+function CakeSummary({ order }: { order: OrderRecord }) {
+  const t = useT()
+  const filling = FLAVORS.find((f) => f.id === order.design.flavor)
+  const rows = [
+    { label: t('Cake'), value: t(order.cake!.name) },
+    { label: t('Filling'), value: filling ? t(filling.label) : '' },
+    { label: t('Allergens'), value: filling ? allergens(t, filling.allergens) : '' },
+  ]
+  return (
+    <dl className="divide-y divide-sand-100">
+      {rows.map((r) => (
+        <div key={r.label} className="flex items-baseline gap-4 py-2.5 text-sm">
+          <dt className="w-24 shrink-0 text-ink-500">{r.label}</dt>
+          <dd className="min-w-0 flex-1 text-ink-900">{r.value}</dd>
+        </div>
+      ))}
+    </dl>
   )
 }

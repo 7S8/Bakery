@@ -44,7 +44,12 @@ export function deleteOrder(id: string) {
   write(read().filter((o) => o.id !== id))
 }
 
-export async function submitOrder(input: { design: CakeDesign; customer: CustomerDetails; pricing: PriceBreakdown }): Promise<OrderRecord> {
+export async function submitOrder(input: {
+  design: CakeDesign
+  customer: CustomerDetails
+  pricing: PriceBreakdown
+  cake?: OrderRecord['cake']
+}): Promise<OrderRecord> {
   const order: OrderRecord = {
     id: makeOrderId(),
     createdAt: new Date().toISOString(),
@@ -52,6 +57,7 @@ export async function submitOrder(input: { design: CakeDesign; customer: Custome
     customer: input.customer,
     pricing: input.pricing,
     status: 'saved-locally',
+    ...(input.cake ? { cake: input.cake } : {}),
   }
 
   if (ENDPOINT) {
