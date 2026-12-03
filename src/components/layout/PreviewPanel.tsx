@@ -37,14 +37,14 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
   }, [restKey])
   const filling = FLAVORS.find((f) => f.id === flavor)
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#ffffff_0%,#f7f3ed_55%,#ebe3d7_100%)] shadow-soft">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#fffdf8_0%,#efe8da_58%,#ddd2be_100%)] shadow-soft">
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3 sm:p-4">
-        <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-500 backdrop-blur">
+        <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase whitespace-nowrap tracking-[0.18em] text-ink-500 backdrop-blur">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-500" />
           </span>
-          Live preview
+          <span className="hidden sm:inline">Live preview</span><span className="sm:hidden">Live</span>
         </span>
         <div role="radiogroup" aria-label="Preview view" className="flex rounded-full bg-white/85 p-0.5 text-xs font-medium shadow-soft backdrop-blur">
           {(['outside', 'inside'] as const).map((v) => (

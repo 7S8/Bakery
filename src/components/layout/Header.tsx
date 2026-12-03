@@ -1,24 +1,25 @@
-export function Logo() {
+/** Amirhanova Bakery logo: the name in script, "BAKERY" between two fine brass lines. */
+export function Logo({ className = 'h-12 w-auto' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 40 40" className="h-9 w-9" aria-hidden>
-      <circle cx="20" cy="20" r="19.25" fill="none" stroke="#A8895F" strokeWidth="1" />
-      <circle cx="20" cy="20" r="16.5" fill="none" stroke="#A8895F" strokeWidth="0.5" />
-      <path d="M13 27.5h14M14.5 27.5v-5h11v5M16.5 22.5v-4.5h7v4.5M20 18v-3" fill="none" stroke="#1F1A17" strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="20" cy="13.6" r="1.2" fill="#A8895F" />
+    <svg viewBox="14 22 352 110" overflow="visible" className={className} role="img" aria-label="Amirhanova Bakery">
+      <text x="190" y="92" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="84" fill="currentColor">
+        Amirhanova
+      </text>
+      <line x1="95" y1="118" x2="150" y2="118" stroke="#B08D57" strokeWidth="1.6" />
+      <line x1="230" y1="118" x2="285" y2="118" stroke="#B08D57" strokeWidth="1.6" />
+      <text x="190" y="123" textAnchor="middle" fontFamily="'Jost', sans-serif" fontWeight="500" fontSize="15" letterSpacing="6" fill="currentColor">
+        BAKERY
+      </text>
     </svg>
   )
 }
 
 export function Header({ ordersCount, onOpenOrders }: { ordersCount: number; onOpenOrders: () => void }) {
   return (
-    <header className="sticky top-0 z-30 border-b border-sand-100/80 bg-cream-100/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5" aria-label="Your Perfect Cake — home">
-          <Logo />
-          <span className="leading-none">
-            <span className="block font-display text-[22px] font-semibold tracking-tight text-ink-900">Your Perfect Cake</span>
-            <span className="hidden text-[10px] font-medium uppercase tracking-[0.28em] text-ink-500 sm:block">Boutique cake studio</span>
-          </span>
+    <header className="sticky top-0 z-30 border-b border-accent-400/40 bg-cream-100/90 backdrop-blur-md">
+      <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between px-4 sm:px-6">
+        <a href="/" className="flex items-center text-accent-600" aria-label="Amirhanova Bakery — home">
+          <Logo className="h-[58px] w-auto" />
         </a>
         <button
           type="button"
