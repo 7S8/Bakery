@@ -21,7 +21,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
     <Modal open={open} onClose={onClose} label="My orders" variant="drawer">
       <div className="flex items-center justify-between border-b border-sand-100 px-5 py-4">
         <div>
-          <h2 className="font-display text-3xl font-semibold">My orders</h2>
+          <h2 className="font-display text-xl font-semibold">My orders</h2>
           {isDemoMode && <p className="text-xs text-ink-500">Saved in this browser only (demo mode)</p>}
         </div>
         <CloseButton onClick={onClose} />
@@ -29,7 +29,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
       <div className="flex-1 space-y-3 overflow-y-auto p-5">
         {orders.length === 0 && (
           <div className="py-16 text-center">
-            <p className="font-display text-2xl">No orders yet</p>
+            <p className="font-display heading text-lg">No orders yet</p>
             <p className="mt-1 text-sm text-ink-500">Finish designing your cake and place your first order.</p>
           </div>
         )}

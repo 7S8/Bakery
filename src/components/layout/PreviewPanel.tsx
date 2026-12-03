@@ -37,14 +37,14 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
   }, [restKey])
   const filling = FLAVORS.find((f) => f.id === flavor)
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#ffffff_0%,#f7f3ed_55%,#ebe3d7_100%)] shadow-soft">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#fdfbfa_0%,#f3ede8_55%,#e7ddd5_100%)] shadow-soft">
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3 sm:p-4">
-        <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-ink-500 backdrop-blur">
+        <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase whitespace-nowrap tracking-[0.18em] text-ink-500 backdrop-blur">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-400 opacity-60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-accent-500" />
           </span>
-          Live preview
+          <span className="hidden sm:inline">Live preview</span><span className="sm:hidden">Live</span>
         </span>
         <div role="radiogroup" aria-label="Preview view" className="flex rounded-full bg-white/85 p-0.5 text-xs font-medium shadow-soft backdrop-blur">
           {(['outside', 'inside'] as const).map((v) => (
@@ -93,11 +93,11 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
                 <FillingPhoto flavor={flavor} className="absolute inset-0 h-full w-full drop-shadow-[0_14px_22px_rgb(31_26_23/0.22)]" />
               </div>
               <div className="flex min-w-0 flex-col justify-center lg:hidden">
-                <p className="font-display text-xl font-semibold leading-tight">{filling?.label}</p>
+                <p className="font-display heading text-base font-semibold leading-tight">{filling?.label}</p>
                 <p className="mt-1 line-clamp-3 text-xs text-ink-500">{filling?.description}</p>
               </div>
               <div className="hidden w-56 shrink-0 lg:block">
-                <p className="font-display text-2xl font-semibold leading-tight">{filling?.label}</p>
+                <p className="font-display heading text-lg font-semibold leading-tight">{filling?.label}</p>
                 <ul className="mt-3 space-y-2">
                   {layerLegend(flavor).map((l) => (
                     <li key={l.label} className="flex items-center gap-2.5 text-sm text-ink-700">

@@ -87,7 +87,7 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
 function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
     <section className="rounded-xl border border-sand-100 bg-white p-5 shadow-soft sm:p-6">
-      <h3 className="font-display text-2xl font-semibold">{title}</h3>
+      <h3 className="font-display text-lg font-semibold">{title}</h3>
       {hint && <p className="mt-0.5 text-sm text-ink-500">{hint}</p>}
       <div className="mt-4">{children}</div>
     </section>

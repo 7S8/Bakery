@@ -33,7 +33,7 @@ export function PriceBreakdown({ pricing, animated = true }: { pricing: Breakdow
         )
       })}
       <div className="flex items-baseline justify-between border-t border-dashed border-sand-300 pt-3">
-        <span className="font-display text-xl font-semibold">Total</span>
+        <span className="font-display heading text-base font-semibold">Total</span>
         {animated ? (
           <AnimatedPrice value={pricing.total} className="font-display text-3xl font-semibold tabular-nums text-accent-600" />
         ) : (

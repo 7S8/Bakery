@@ -66,7 +66,7 @@ function createStage(el: HTMLDivElement): Stage {
   renderer.outputColorSpace = THREE.SRGBColorSpace
   // Neutral tone mapping keeps pastel colours true instead of washing them out.
   renderer.toneMapping = THREE.NeutralToneMapping
-  renderer.toneMappingExposure = 0.9
+  renderer.toneMappingExposure = 1
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = THREE.PCFSoftShadowMap
   el.appendChild(renderer.domElement)
@@ -78,35 +78,52 @@ function createStage(el: HTMLDivElement): Stage {
   const pmrem = new THREE.PMREMGenerator(renderer)
   const room = new RoomEnvironment()
   scene.environment = pmrem.fromScene(room, 0.04).texture
-  scene.environmentIntensity = 0.55
+  scene.environmentIntensity = 0.7
 
   const camera = new THREE.PerspectiveCamera(28, 1, 1, 500)
   camera.position.set(0, 34, 92)
 
   // Soft studio light from the upper left, with a gentle fill.
-  const key = new THREE.DirectionalLight('#fff6ea', 2)
-  key.position.set(-30, 60, 40)
+  // High and in front, like a softbox: short soft shadows that stay under the stand.
+  const key = new THREE.DirectionalLight('#fff4e6', 2.1)
+  key.position.set(-50, 90, 35)
   key.castShadow = true
   key.shadow.mapSize.set(2048, 2048)
   key.shadow.radius = 8
   key.shadow.bias = -0.0004
   const sc = key.shadow.camera
-  sc.left = -40
-  sc.right = 40
+  sc.left = -60
+  sc.right = 60
   sc.top = 60
-  sc.bottom = -20
+  sc.bottom = -60
   sc.near = 1
   sc.far = 200
   scene.add(key)
-  scene.add(new THREE.HemisphereLight('#ffffff', '#d9cfc2', 0.6))
+  scene.add(new THREE.HemisphereLight('#fffaf5', '#d9c9bc', 0.65))
+  const front = new THREE.DirectionalLight('#ffffff', 0.3)
+  front.position.set(10, 25, 90)
+  scene.add(front)
   const rim = new THREE.DirectionalLight('#ffffff', 0.6)
   rim.position.set(40, 30, -40)
   scene.add(rim)
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(120, 64), new THREE.ShadowMaterial({ opacity: 0.16 }))
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.ShadowMaterial({ opacity: 0.1 }))
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
+  // Soft contact shadow under the foot of the stand.
+  const contactTex = canvasTexture((ctx, w, h) => {
+    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2)
+    g.addColorStop(0, 'rgba(60,40,30,0.38)')
+    g.addColorStop(0.45, 'rgba(60,40,30,0.16)')
+    g.addColorStop(1, 'rgba(60,40,30,0)')
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, w, h)
+  }, 256, 256)
+  const contact = new THREE.Mesh(new THREE.PlaneGeometry(26, 26), new THREE.MeshBasicMaterial({ map: contactTex, transparent: true, depthWrite: false }))
+  contact.rotation.x = -Math.PI / 2
+  contact.position.y = 0.02
+  scene.add(contact)
 
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enablePan = false
@@ -270,7 +287,9 @@ function buildTier(design: CakeDesign, i: number, r: number, h: number): THREE.G
 
   const mat = new THREE.MeshPhysicalMaterial({
     color: new THREE.Color(pal.side),
-    roughness: ganache ? (textured ? 0.45 : 0.16) : 0.62,
+    roughness: ganache ? (textured ? 0.45 : 0.16) : 0.55,
+    // a touch of warmth in the shadows, as light scatters into real cream
+    emissive: new THREE.Color(pal.side).multiplyScalar(ganache ? 0 : 0.05),
     clearcoat: ganache && !textured ? 0.7 : 0,
     clearcoatRoughness: 0.2,
     sheen: ganache ? 0 : 0.35,
@@ -283,7 +302,7 @@ function buildTier(design: CakeDesign, i: number, r: number, h: number): THREE.G
     mat.color.set('#ffffff')
   }
   mat.bumpMap = bumpTexture(style, i)
-  mat.bumpScale = style === 'smooth' ? 0.6 : style === 'ruffles' ? 4 : 2
+  mat.bumpScale = style === 'smooth' ? 1.4 : style === 'ruffles' ? 4 : 2.2
   if (design.extras.includes('shimmer')) {
     mat.sheen = 1
     mat.sheenColor = new THREE.Color('#f4e3b5')
@@ -610,13 +629,20 @@ function bumpTexture(style: string, seed: number) {
         ctx.stroke()
       }
     } else {
-      // smooth: faint horizontal scraper lines
-      for (let k = 0; k < 90; k++) {
-        ctx.fillStyle = `rgba(${rng() > 0.5 ? 255 : 0},${rng() > 0.5 ? 255 : 0},0,0)`
-        const v = Math.round(118 + rng() * 20)
+      // smooth buttercream: soft uneven patches from the scraper, plus fine horizontal lines
+      for (let k = 0; k < 260; k++) {
+        const v = Math.round(110 + rng() * 36)
         ctx.fillStyle = `rgb(${v},${v},${v})`
-        ctx.globalAlpha = 0.35
-        ctx.fillRect(0, rng() * h, w, 1 + rng() * 3)
+        ctx.globalAlpha = 0.18
+        ctx.beginPath()
+        ctx.ellipse(rng() * w, rng() * h, 20 + rng() * 70, 4 + rng() * 10, 0, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      for (let k = 0; k < 120; k++) {
+        const v = Math.round(112 + rng() * 32)
+        ctx.fillStyle = `rgb(${v},${v},${v})`
+        ctx.globalAlpha = 0.3
+        ctx.fillRect(rng() * w * 0.5, rng() * h, w * (0.3 + rng() * 0.7), 1 + rng() * 2)
       }
       ctx.globalAlpha = 1
     }
