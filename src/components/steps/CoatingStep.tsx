@@ -7,10 +7,12 @@ import { Grid, Section } from '../ui/Section'
 import { Segmented } from '../ui/Segmented'
 import { Swatches } from '../ui/Swatches'
 import type { StepProps } from './types'
+import { useT } from '../../i18n'
 
 const paletteFor = (c: CoatingTypeId) => (c === 'cream' ? CREAM_COLORS : CHOCOLATE_COLORS)
 
 export function CoatingStep({ design, dispatch }: StepProps) {
+  const t = useT()
   const colorFor = (type: CoatingTypeId) => {
     const palette = paletteFor(type)
     return palette.some((s) => s.hex === design.coatingColor) ? design.coatingColor : palette[0].hex
@@ -20,17 +22,17 @@ export function CoatingStep({ design, dispatch }: StepProps) {
 
   return (
     <div className="space-y-8">
-      <Section title="Coating" hint="Priced per tier.">
+      <Section title={t('Coating')} hint={t('Priced per tier.')}>
         <Grid cols={2}>
           {COATINGS.map((c) => (
             <OptionCard
               key={c.id}
               selected={design.coating === c.id}
               onClick={() => choose(c.id)}
-              label={c.label}
-              description={c.description}
+              label={t(c.label)}
+              description={t(c.description)}
               price={c.price}
-              priceNote={c.price ? '/tier' : undefined}
+              priceNote={c.price ? t('/tier') : undefined}
               visual={<CakeThumb design={{ ...design, coating: c.id, coatingColor: colorFor(c.id), candles: { ...design.candles, type: 'none' } }} />}
             />
           ))}
@@ -39,18 +41,18 @@ export function CoatingStep({ design, dispatch }: StepProps) {
 
       {design.coating !== 'none' && (
         <>
-          <Section title={design.coating === 'cream' ? 'Cream flavour' : 'Chocolate'}>
+          <Section title={design.coating === 'cream' ? t('Cream flavour') : t('Chocolate')}>
             <Swatches
-              label="Coating colour"
+              label={t('Coating colour')}
               swatches={paletteFor(design.coating)}
               value={design.coatingColor}
               onChange={(hex) => dispatch({ type: 'patch', patch: { coatingColor: hex } })}
             />
           </Section>
-          <Section title="Finish" hint={`Smooth is glossy and polished; textured is velvety and hand-worked (${formatPrice(textured.price, { signed: true })} per tier).`}>
+          <Section title={t('Finish')} hint={t('Smooth is glossy and polished; textured is velvety and hand-worked ({price} per tier).', { price: formatPrice(textured.price, { signed: true }) })}>
             <Segmented
-              label="Finish"
-              options={FINISHES.map((f) => ({ id: f.id, label: f.label }))}
+              label={t('Finish')}
+              options={FINISHES.map((f) => ({ id: f.id, label: t(f.label) }))}
               value={design.finish}
               onChange={(finish) => dispatch({ type: 'patch', patch: { finish } })}
             />

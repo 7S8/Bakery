@@ -16,6 +16,7 @@ import {
   SHAPES,
   SIZES,
 } from '../data/options'
+import { en, type T } from '../i18n'
 import type { CakeDesign, FulfillmentMethod, PriceBreakdown, PriceLine } from '../types'
 
 const round2 = (n: number) => Math.round(n * 100) / 100
@@ -24,7 +25,7 @@ const find = <T extends { id: unknown }>(list: T[], id: unknown): T => {
   if (!item) throw new Error(`Unknown option: ${String(id)}`)
   return item
 }
-const tierWord = (n: number) => (n === 1 ? '1 tier' : `${n} tiers`)
+const tierWord = (t: T, n: number) => (n === 1 ? t('1 tier') : t('{n} tiers', { n }))
 
 export function isStandardColor(hex: string): boolean {
   return CAKE_COLORS.some((c) => c.hex.toLowerCase() === hex.toLowerCase())
@@ -54,7 +55,7 @@ export function candleUnits(design: CakeDesign): number {
  * Calculates the itemised price of a cake design.
  * Pure function: the same design always produces the same breakdown.
  */
-export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMethod): PriceBreakdown {
+export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMethod, t: T = en): PriceBreakdown {
   const lines: PriceLine[] = []
   const add = (line: PriceLine) => {
     if (line.amount !== 0) lines.push({ ...line, amount: round2(line.amount) })
@@ -65,16 +66,16 @@ export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMeth
   const flavor = find(FLAVORS, design.flavor)
 
   // Base
-  add({ id: 'base', group: 'base', label: `${size.label} cake`, detail: `Ø ${size.diameterCm} cm`, amount: size.price })
-  add({ id: 'shape', group: 'base', label: `${shape.label} shape`, amount: shape.price })
-  add({ id: 'flavor', group: 'base', label: flavor.label, detail: tierWord(tiers), amount: flavor.price * tiers })
+  add({ id: 'base', group: 'base', label: t('{size} cake', { size: t(size.label) }), detail: t('Ø {n} cm', { n: size.diameterCm }), amount: size.price })
+  add({ id: 'shape', group: 'base', label: t('{shape} shape', { shape: t(shape.label) }), amount: shape.price })
+  add({ id: 'flavor', group: 'base', label: t(flavor.label), detail: tierWord(t, tiers), amount: flavor.price * tiers })
 
   // Additional tiers
   for (let i = 1; i < tiers; i++) {
     add({
       id: `tier-${i + 1}`,
       group: 'tiers',
-      label: i === 1 ? 'Second tier' : 'Third tier',
+      label: i === 1 ? t('Second tier') : t('Third tier'),
       amount: EXTRA_TIER_PRICES[i - 1] * size.tierFactor,
     })
   }
@@ -86,23 +87,23 @@ export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMeth
   add({
     id: 'custom-color',
     group: 'design',
-    label: 'Custom colour matching',
-    detail: customColors > 1 ? `${customColors} colours` : undefined,
+    label: t('Custom colour matching'),
+    detail: customColors > 1 ? t('{n} colours', { n: customColors }) : undefined,
     amount: customColors * CUSTOM_COLOR_PRICE,
   })
   const frosting = find(FROSTING_STYLES, design.frosting)
-  add({ id: 'frosting', group: 'design', label: `${frosting.label} frosting`, detail: tierWord(tiers), amount: frosting.price * tiers })
+  add({ id: 'frosting', group: 'design', label: t('{name} frosting', { name: t(frosting.label) }), detail: tierWord(t, tiers), amount: frosting.price * tiers })
   const top = find(BORDER_STYLES, design.borderTop)
-  add({ id: 'border-top', group: 'design', label: `${top.label} top border`, detail: tierWord(tiers), amount: top.price * tiers })
+  add({ id: 'border-top', group: 'design', label: t('{name} top border', { name: t(top.label) }), detail: tierWord(t, tiers), amount: top.price * tiers })
   const bottom = find(BORDER_STYLES, design.borderBottom)
-  add({ id: 'border-bottom', group: 'design', label: `${bottom.label} base border`, detail: tierWord(tiers), amount: bottom.price * tiers })
+  add({ id: 'border-bottom', group: 'design', label: t('{name} base border', { name: t(bottom.label) }), detail: tierWord(t, tiers), amount: bottom.price * tiers })
 
   // Coating
   if (design.coating !== 'none') {
     const coating = find(COATINGS, design.coating)
-    add({ id: 'coating', group: 'coating', label: coating.label, detail: tierWord(tiers), amount: coating.price * tiers })
+    add({ id: 'coating', group: 'coating', label: t(coating.label), detail: tierWord(t, tiers), amount: coating.price * tiers })
     const finish = find(FINISHES, design.finish)
-    add({ id: 'finish', group: 'coating', label: `${finish.label} finish`, detail: tierWord(tiers), amount: finish.price * tiers })
+    add({ id: 'finish', group: 'coating', label: t('{name} finish', { name: t(finish.label) }), detail: tierWord(t, tiers), amount: finish.price * tiers })
   }
 
   // Decorations
@@ -111,28 +112,28 @@ export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMeth
     add({
       id: `deco-${deco.id}`,
       group: 'decorations',
-      label: deco.label,
-      detail: deco.perTier ? `× ${tierWord(tiers)}` : undefined,
+      label: t(deco.label),
+      detail: deco.perTier ? `× ${tierWord(t, tiers)}` : undefined,
       amount: deco.perTier ? deco.price * tiers : deco.price,
     })
   }
 
   // Final touches
   const text = design.inscription.text.trim()
-  if (text) add({ id: 'inscription', group: 'touches', label: 'Personal inscription', detail: `“${text}”`, amount: INSCRIPTION_PRICE })
+  if (text) add({ id: 'inscription', group: 'touches', label: t('Personal inscription'), detail: `“${text}”`, amount: INSCRIPTION_PRICE })
   const units = candleUnits(design)
   if (units > 0) {
     const candle = find(CANDLES, design.candles.type)
     const detail = design.candles.type === 'number' ? `“${candleDigits(design.candles.number)}”` : `× ${units}`
-    add({ id: 'candles', group: 'touches', label: `${candle.label} candles`, detail, amount: candle.price * units })
+    add({ id: 'candles', group: 'touches', label: t('{name} candles', { name: t(candle.label) }), detail, amount: candle.price * units })
   }
   for (const extra of EXTRAS) {
-    if (design.extras.includes(extra.id)) add({ id: `extra-${extra.id}`, group: 'touches', label: extra.label, amount: extra.price })
+    if (design.extras.includes(extra.id)) add({ id: `extra-${extra.id}`, group: 'touches', label: t(extra.label), amount: extra.price })
   }
 
   const subtotal = round2(lines.reduce((sum, l) => sum + l.amount, 0))
 
-  if (fulfillment === 'delivery') add({ id: 'delivery', group: 'fulfillment', label: 'Delivery', amount: DELIVERY_FEE })
+  if (fulfillment === 'delivery') add({ id: 'delivery', group: 'fulfillment', label: t('Delivery'), amount: DELIVERY_FEE })
 
   const total = round2(lines.reduce((sum, l) => sum + l.amount, 0))
   return { lines, subtotal, total }

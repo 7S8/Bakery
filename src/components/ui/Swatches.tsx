@@ -2,6 +2,7 @@ import { useId } from 'react'
 import { motion } from 'framer-motion'
 import type { Swatch } from '../../data/options'
 import { luminance } from '../../lib/color'
+import { useT } from '../../i18n'
 
 interface Props {
   swatches: Swatch[]
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function Swatches({ swatches, value, onChange, byId, custom, size = 'md', label }: Props) {
+  const t = useT()
   const inputId = useId()
   const isSelected = (s: Swatch) => (byId ? s.id === value : s.hex.toLowerCase() === value.toLowerCase())
   const isCustom = !!custom && !swatches.some(isSelected)
@@ -31,8 +33,8 @@ export function Swatches({ swatches, value, onChange, byId, custom, size = 'md',
               type="button"
               role="radio"
               aria-checked={selected}
-              aria-label={s.label}
-              title={s.label}
+              aria-label={t(s.label)}
+              title={t(s.label)}
               whileTap={{ scale: 0.9 }}
               onClick={() => onChange(byId ? s.id : s.hex, s)}
               className={[
@@ -76,11 +78,11 @@ export function Swatches({ swatches, value, onChange, byId, custom, size = 'md',
       <p className="mt-2 text-xs text-ink-500">
         {isCustom ? (
           <>
-            Custom colour <span className="font-mono uppercase">{value}</span>
+            {t('Custom colour')} <span className="font-mono uppercase">{value}</span>
             {custom?.note ? ` · ${custom.note}` : ''}
           </>
         ) : (
-          current?.label
+          current && t(current.label)
         )}
       </p>
     </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { formatPrice } from '../../lib/format'
+import { useT } from '../../i18n'
 
 interface Props {
   selected: boolean
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export function OptionCard({ selected, onClick, label, description, price, priceNote, visual, mode = 'radio', compact }: Props) {
+  const t = useT()
   return (
     <motion.button
       type="button"
@@ -42,7 +44,7 @@ export function OptionCard({ selected, onClick, label, description, price, price
           <span className="text-[15px] font-medium leading-tight text-ink-900">{label}</span>
           {(price !== undefined || priceNote) && (
             <span className={['shrink-0 text-xs font-medium tabular-nums', price ? 'text-accent-500' : 'text-ink-500'].join(' ')}>
-              {price ? formatPrice(price, { signed: true }) : priceNote ?? 'Included'}
+              {price ? formatPrice(price, { signed: true }) : priceNote ?? t('Included')}
               {price && priceNote ? <span className="text-ink-500"> {priceNote}</span> : null}
             </span>
           )}

@@ -2,6 +2,7 @@ import { formatDate, formatPrice } from '../../lib/format'
 import type { OrderRecord } from '../../types'
 import { CakePreview } from '../preview/CakePreview'
 import { CloseButton, Modal } from '../ui/Modal'
+import { LOCALES, useLang } from '../../i18n'
 
 interface Props {
   order: OrderRecord | null
@@ -11,40 +12,41 @@ interface Props {
 }
 
 export function OrderConfirmation({ order, onClose, onNewDesign, onViewOrders }: Props) {
+  const { lang, t } = useLang()
   return (
-    <Modal open={!!order} onClose={onClose} label="Order confirmation">
+    <Modal open={!!order} onClose={onClose} label={t('Order confirmation')}>
       {order && (
         <div className="p-6 sm:p-8">
           <div className="flex justify-end">
             <CloseButton onClick={onClose} />
           </div>
           <div className="-mt-4 mx-auto h-56 w-56 sm:h-64 sm:w-64">
-            <CakePreview design={order.design} className="h-full w-full" title="Your ordered cake" />
+            <CakePreview design={order.design} className="h-full w-full" title={t('Your ordered cake')} />
           </div>
           <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">
-            {order.status === 'sent' ? 'Order received' : 'Order saved'}
+            {order.status === 'sent' ? t('Order received') : t('Order saved')}
           </p>
-          <h2 className="mt-1 text-center font-display text-4xl font-semibold">Thank you, {order.customer.name.trim().split(' ')[0]}!</h2>
+          <h2 className="mt-1 text-center font-display text-4xl font-semibold">{t('Thank you, {name}!', { name: order.customer.name.trim().split(' ')[0] })}</h2>
           <p className="mx-auto mt-2 max-w-sm text-center text-sm text-ink-500">
             {order.status === 'sent'
-              ? 'The studio has your order and will call you to confirm the details and payment.'
-              : 'This is a demo: the order is saved on this device only and has not been sent to a bakery.'}
+              ? t('The studio has your order and will call you to confirm the details and payment.')
+              : t('This is a demo: the order is saved on this device only and has not been sent to a bakery.')}
           </p>
 
           <dl className="mt-6 divide-y divide-sand-100 rounded-xl bg-white px-4 text-sm shadow-soft">
-            <Row label="Order number" value={<span className="font-mono">{order.id}</span>} />
-            <Row label={order.customer.method === 'delivery' ? 'Delivery' : 'Pickup'} value={`${formatDate(order.customer.date)}, ${order.customer.timeSlot}`} />
-            {order.customer.method === 'delivery' && <Row label="Address" value={order.customer.address} />}
-            <Row label="Phone" value={order.customer.phone} />
-            <Row label="Total" value={<span className="font-display text-xl font-semibold text-accent-600">{formatPrice(order.pricing.total)}</span>} />
+            <Row label={t('Order number')} value={<span className="font-mono">{order.id}</span>} />
+            <Row label={order.customer.method === 'delivery' ? t('Delivery') : t('Pickup')} value={`${formatDate(order.customer.date, LOCALES[lang])}, ${order.customer.timeSlot}`} />
+            {order.customer.method === 'delivery' && <Row label={t('Address')} value={order.customer.address} />}
+            <Row label={t('Phone')} value={order.customer.phone} />
+            <Row label={t('Total')} value={<span className="font-display text-xl font-semibold text-accent-600">{formatPrice(order.pricing.total)}</span>} />
           </dl>
 
           <div className="mt-6 grid gap-2.5 sm:grid-cols-2">
             <button type="button" onClick={onNewDesign} className="rounded-full bg-accent-500 px-5 py-3.5 font-medium text-white shadow-lift transition hover:bg-accent-600">
-              Design another cake
+              {t('Design another cake')}
             </button>
             <button type="button" onClick={onViewOrders} className="rounded-full border border-sand-200 bg-white px-5 py-3.5 font-medium text-ink-700 transition hover:border-sand-300">
-              View my orders
+              {t('View my orders')}
             </button>
           </div>
         </div>

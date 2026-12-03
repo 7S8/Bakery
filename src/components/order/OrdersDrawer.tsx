@@ -6,6 +6,7 @@ import { CakeThumb } from '../preview/Thumbs'
 import { CloseButton, Modal } from '../ui/Modal'
 import { DesignSummary } from './DesignSummary'
 import { PriceBreakdown } from './PriceBreakdown'
+import { LOCALES, useLang } from '../../i18n'
 
 interface Props {
   open: boolean
@@ -16,21 +17,22 @@ interface Props {
 }
 
 export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Props) {
+  const { lang, t } = useLang()
   const [expanded, setExpanded] = useState<string | null>(null)
   return (
-    <Modal open={open} onClose={onClose} label="My orders" variant="drawer">
+    <Modal open={open} onClose={onClose} label={t('My orders')} variant="drawer">
       <div className="flex items-center justify-between border-b border-sand-100 px-5 py-4">
         <div>
-          <h2 className="font-display text-3xl font-semibold">My orders</h2>
-          {isDemoMode && <p className="text-xs text-ink-500">Saved in this browser only (demo mode)</p>}
+          <h2 className="font-display text-3xl font-semibold">{t('My orders')}</h2>
+          {isDemoMode && <p className="text-xs text-ink-500">{t('Saved in this browser only (demo mode)')}</p>}
         </div>
         <CloseButton onClick={onClose} />
       </div>
       <div className="flex-1 space-y-3 overflow-y-auto p-5">
         {orders.length === 0 && (
           <div className="py-16 text-center">
-            <p className="font-display text-2xl">No orders yet</p>
-            <p className="mt-1 text-sm text-ink-500">Finish designing your cake and place your first order.</p>
+            <p className="font-display text-2xl">{t('No orders yet')}</p>
+            <p className="mt-1 text-sm text-ink-500">{t('Finish designing your cake and place your first order.')}</p>
           </div>
         )}
         {orders.map((o) => {
@@ -44,7 +46,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
                 <div className="min-w-0 flex-1">
                   <p className="font-mono text-xs text-ink-500">{o.id}</p>
                   <p className="font-medium">
-                    {o.customer.method === 'delivery' ? 'Delivery' : 'Pickup'} · {formatDate(o.customer.date)}
+                    {o.customer.method === 'delivery' ? t('Delivery') : t('Pickup')} · {formatDate(o.customer.date, LOCALES[lang])}
                   </p>
                   <p className="text-sm text-ink-500">{o.customer.timeSlot}</p>
                 </div>
@@ -57,10 +59,10 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
                   {o.customer.comments && <p className="rounded-xl bg-cream-200 p-3 text-sm text-ink-700">“{o.customer.comments}”</p>}
                   <div className="flex gap-2">
                     <button type="button" onClick={() => onEditCopy(o)} className="flex-1 rounded-full bg-accent-500 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-600">
-                      Edit a copy
+                      {t('Edit a copy')}
                     </button>
                     <button type="button" onClick={() => onDelete(o.id)} className="rounded-full border border-sand-200 px-4 py-2.5 text-sm font-medium text-ink-700 transition hover:border-accent-400 hover:text-accent-600">
-                      Delete
+                      {t('Delete')}
                     </button>
                   </div>
                 </div>

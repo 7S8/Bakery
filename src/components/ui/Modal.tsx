@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import { useT } from '../../i18n'
 
 interface Props {
   open: boolean
@@ -51,8 +52,9 @@ export function Modal({ open, onClose, children, label, variant = 'center' }: Pr
 }
 
 export function CloseButton({ onClick }: { onClick: () => void }) {
+  const t = useT()
   return (
-    <button type="button" onClick={onClick} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-700 shadow-soft transition hover:text-accent-500">
+    <button type="button" onClick={onClick} aria-label={t('Close')} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-700 shadow-soft transition hover:text-accent-500">
       <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
         <path d="M5 5l10 10M15 5L5 15" />
       </svg>

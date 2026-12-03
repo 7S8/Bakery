@@ -6,6 +6,7 @@ import { CustomerForm } from '../order/CustomerForm'
 import { DesignSummary } from '../order/DesignSummary'
 import { PriceBreakdown } from '../order/PriceBreakdown'
 import type { StepProps } from './types'
+import { useT } from '../../i18n'
 
 export const ORDER_FORM_ID = 'order-form'
 
@@ -22,7 +23,8 @@ interface Props extends StepProps {
 export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubmit, submitting, submitError, onEdit }: Props) {
   const [touched, setTouched] = useState<Partial<Record<keyof CustomerDetails, boolean>>>({})
   const [attempted, setAttempted] = useState(false)
-  const errors = validateCustomer(customer)
+  const t = useT()
+  const errors = validateCustomer(customer, undefined, t)
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault()
@@ -37,16 +39,16 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
 
   return (
     <div className="space-y-5">
-      <Card title="Your design">
+      <Card title={t('Your design')}>
         <DesignSummary design={design} onEdit={onEdit} />
       </Card>
 
-      <Card title="Price breakdown">
+      <Card title={t('Price breakdown')}>
         <PriceBreakdown pricing={pricing} />
       </Card>
 
       <form id={ORDER_FORM_ID} onSubmit={handleSubmit} noValidate>
-        <Card title="Your details" hint="We'll call to confirm your order and arrange payment.">
+        <Card title={t('Your details')} hint={t("We'll call to confirm your order and arrange payment.")}>
           <CustomerForm
             value={customer}
             onChange={onCustomerChange}
@@ -59,8 +61,8 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
             <p className="mt-5 flex gap-2.5 rounded-xl bg-cream-200 px-4 py-3 text-sm text-ink-700">
               <span aria-hidden>ⓘ</span>
               <span>
-                <strong className="font-medium">Demo mode.</strong> No bakery is connected yet, so your order is saved on this device only and nobody is
-                notified. You can find it under “My orders”.
+                <strong className="font-medium">{t('Demo mode.')}</strong>{' '}
+                {t('No bakery is connected yet, so your order is saved on this device only and nobody is notified. You can find it under “My orders”.')}
               </span>
             </p>
           )}
@@ -76,7 +78,7 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
             className="mt-5 hidden w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-4 text-base font-medium text-white shadow-lift transition hover:bg-accent-600 disabled:opacity-70 lg:flex"
           >
             {submitting ? <Spinner /> : null}
-            {submitting ? 'Placing your order…' : 'Place order'}
+            {submitting ? t('Placing your order…') : t('Place order')}
           </button>
         </Card>
       </form>

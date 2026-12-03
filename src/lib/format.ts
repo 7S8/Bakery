@@ -11,8 +11,8 @@ export function formatPrice(amount: number, { signed = false } = {}): string {
   return signed ? `+${text}` : text
 }
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, locale = LOCALE): string {
   if (!iso) return ''
   const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d).toLocaleDateString(LOCALE, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
 }

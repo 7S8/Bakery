@@ -17,12 +17,14 @@ import { FrostingStep } from './components/steps/FrostingStep'
 import { ORDER_FORM_ID, ReviewStep, Spinner } from './components/steps/ReviewStep'
 import { StructureStep } from './components/steps/StructureStep'
 import { AnimatedPrice } from './components/ui/AnimatedPrice'
+import { useT } from './i18n'
 
 const EMPTY_CUSTOMER: CustomerDetails = { name: '', phone: '', email: '', date: '', timeSlot: '', method: 'pickup', address: '', comments: '' }
 const LAST = STEPS.length - 1
 
 export default function App() {
   const { design, canUndo, dispatch } = useCakeDesign()
+  const t = useT()
   const [step, setStep] = useState(0)
   const [customer, setCustomer] = useState<CustomerDetails>(EMPTY_CUSTOMER)
   const [submitting, setSubmitting] = useState(false)
@@ -40,7 +42,7 @@ export default function App() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const pricing = useMemo(() => calculatePrice(design, customer.method), [design, customer.method])
+  const pricing = useMemo(() => calculatePrice(design, customer.method, t), [design, customer.method, t])
 
   const goTo = useCallback((i: number) => {
     setStep(Math.max(0, Math.min(LAST, i)))
@@ -55,18 +57,18 @@ export default function App() {
 
   const reset = () => {
     dispatch({ type: 'reset' })
-    setToast('Design reset to the default cake.')
+    setToast(t('Design reset to the default cake.'))
   }
 
   const placeOrder = async () => {
     setSubmitting(true)
     setSubmitError(null)
     try {
-      const order = await submitOrder({ design, customer, pricing: calculatePrice(design, customer.method) })
+      const order = await submitOrder({ design, customer, pricing: calculatePrice(design, customer.method, t) })
       setOrders(listOrders())
       setConfirmed(order)
     } catch (e) {
-      setSubmitError(e instanceof Error ? e.message : 'Something went wrong. Please try again.')
+      setSubmitError(e instanceof Error ? t(e.message) : t('Something went wrong. Please try again.'))
     } finally {
       setSubmitting(false)
     }
@@ -89,7 +91,7 @@ export default function App() {
 
         <div className="step-content px-4 pt-4 sm:px-6 lg:px-0 lg:pt-0">
           <div className="hidden lg:block">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent-500">Design your dream cake</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent-500">{t('Design your dream cake')}</p>
           </div>
           <div className="lg:mt-4">
             <Stepper step={step} onStep={goTo} />
@@ -104,8 +106,8 @@ export default function App() {
               transition={{ duration: 0.22, ease: 'easeOut' }}
               className="pt-6"
             >
-              <h2 className="font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{current.title}</h2>
-              <p className="mb-7 mt-2 text-ink-500">{current.subtitle}</p>
+              <h2 className="font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{t(current.title)}</h2>
+              <p className="mb-7 mt-2 text-ink-500">{t(current.subtitle)}</p>
 
               {current.id === 'structure' && <StructureStep {...stepProps} />}
               {current.id === 'colors' && <ColorStep {...stepProps} />}
@@ -135,11 +137,11 @@ export default function App() {
               disabled={step === 0}
               className="rounded-full px-5 py-3 font-medium text-ink-700 transition hover:bg-white disabled:invisible"
             >
-              ← {step > 0 ? STEPS[step - 1].short : ''}
+              ← {step > 0 ? t(STEPS[step - 1].short) : ''}
             </button>
             {step < LAST && (
               <button type="button" onClick={() => goTo(step + 1)} className="rounded-full bg-accent-500 px-7 py-3.5 font-medium text-white shadow-lift transition hover:bg-accent-600">
-                Next: {STEPS[step + 1].short} →
+                {t('Next: {step}', { step: t(STEPS[step + 1].short) })} →
               </button>
             )}
           </div>
@@ -153,7 +155,7 @@ export default function App() {
             type="button"
             onClick={() => goTo(step - 1)}
             disabled={step === 0}
-            aria-label="Previous step"
+            aria-label={t('Previous step')}
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-sand-200 text-ink-700 transition disabled:opacity-30"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
@@ -161,12 +163,12 @@ export default function App() {
             </svg>
           </button>
           <div className="min-w-0 flex-1 leading-tight">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">Total</span>
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">{t('Total')}</span>
             <AnimatedPrice value={pricing.total} className="font-display text-2xl font-semibold tabular-nums text-accent-600" />
           </div>
           {step < LAST ? (
             <button type="button" onClick={() => goTo(step + 1)} className="h-12 rounded-full bg-accent-500 px-6 font-medium text-white shadow-lift transition active:bg-accent-600">
-              Next
+              {t('Next')}
             </button>
           ) : (
             <button
@@ -176,7 +178,7 @@ export default function App() {
               className="flex h-12 items-center gap-2 rounded-full bg-accent-500 px-6 font-medium text-white shadow-lift transition active:bg-accent-600 disabled:opacity-70"
             >
               {submitting && <Spinner />}
-              {submitting ? 'Placing…' : 'Place order'}
+              {submitting ? t('Placing…') : t('Place order')}
             </button>
           )}
         </div>
@@ -201,7 +203,7 @@ export default function App() {
                 }}
                 className="rounded-full bg-white/15 px-3 py-1.5 font-medium transition hover:bg-white/25"
               >
-                Undo
+                {t('Undo')}
               </button>
             )}
           </motion.div>
@@ -235,7 +237,7 @@ export default function App() {
           dispatch({ type: 'load', design: o.design })
           setDrawerOpen(false)
           goTo(0)
-          setToast(`Design from ${o.id} loaded — make it your own.`)
+          setToast(t('Design from {id} loaded — make it your own.', { id: o.id }))
         }}
       />
     </div>

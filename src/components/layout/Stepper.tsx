@@ -1,18 +1,18 @@
 import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { STEPS } from '../../data/steps'
+import { useT } from '../../i18n'
 
 export function Stepper({ step, onStep }: { step: number; onStep: (i: number) => void }) {
+  const t = useT()
   const refs = useRef<(HTMLButtonElement | null)[]>([])
   useEffect(() => {
     refs.current[step]?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
   }, [step])
   return (
-    <nav aria-label="Customisation steps">
+    <nav aria-label={t('Customisation steps')}>
       <div className="mb-3 flex items-center justify-between text-xs font-medium uppercase tracking-[0.18em] text-ink-500">
-        <span>
-          Step {step + 1} of {STEPS.length}
-        </span>
+        <span>{t('Step {n} of {total}', { n: step + 1, total: STEPS.length })}</span>
         <span className="text-accent-500">{Math.round(((step + 1) / STEPS.length) * 100)}%</span>
       </div>
       <div className="h-1 overflow-hidden rounded-full bg-sand-100">
@@ -49,7 +49,7 @@ export function Stepper({ step, onStep }: { step: number; onStep: (i: number) =>
                     i + 1
                   )}
                 </span>
-                {s.short}
+                {t(s.short)}
               </button>
             </li>
           )
