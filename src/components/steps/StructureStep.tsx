@@ -133,10 +133,10 @@ function SizeIcon({ cm }: { cm: number }) {
   const r = 8 + (cm - 15) * 1.3
   return (
     <svg viewBox="0 0 80 60" className="h-16 w-20" aria-hidden>
-      <ellipse cx="40" cy="34" rx={r + 6} ry={(r + 6) * 0.42} fill="#fff" stroke="#cdbfac" />
-      <ellipse cx="40" cy="31" rx={r} ry={r * 0.42} fill="#efe7db" />
-      <path d={`M${40 - r} 52 H${40 + r}`} stroke="#a8895f" strokeWidth="1.2" />
-      <path d={`M${40 - r} 49 v6 M${40 + r} 49 v6`} stroke="#a8895f" strokeWidth="1.2" />
+      <ellipse cx="40" cy="34" rx={r + 6} ry={(r + 6) * 0.42} fill="#fff" stroke="#e3bcc6" />
+      <ellipse cx="40" cy="31" rx={r} ry={r * 0.42} fill="#f8e4e9" />
+      <path d={`M${40 - r} 52 H${40 + r}`} stroke="#c77a8d" strokeWidth="1.2" />
+      <path d={`M${40 - r} 49 v6 M${40 + r} 49 v6`} stroke="#c77a8d" strokeWidth="1.2" />
     </svg>
   )
 }

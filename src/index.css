@@ -5,27 +5,27 @@
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Great Vibes", cursive;
 
-  /* Amirhanova Bakery: deep forest green, warm cream and brass. */
-  --color-cream-50: #fffdf8;
-  --color-cream-100: #f6f1e7;
-  --color-cream-200: #ece4d6;
-  --color-sand-50: #f2ece1;
-  --color-sand-100: #e7dfd0;
-  --color-sand-200: #d8cdb9;
-  --color-sand-300: #c2b59d;
-  --color-sand-400: #a3957c;
-  /* accent-400 is brass (selection rings, highlights); 500+ is forest green for buttons and prices */
-  --color-accent-400: #b08d57;
-  --color-accent-500: #2f4a3c;
-  --color-accent-600: #23392f;
-  --color-accent-700: #172821;
-  --color-ink-900: #1d2621;
-  --color-ink-700: #435049;
-  --color-ink-500: #76807a;
-  --color-ink-300: #aeb3ad;
+  /* Amirhanova Bakery: soft blush pink with dusty rose and a warm plum ink. */
+  --color-cream-50: #fffafb;
+  --color-cream-100: #fdf1f3;
+  --color-cream-200: #f8e2e7;
+  --color-sand-50: #fbeaee;
+  --color-sand-100: #f4dae0;
+  --color-sand-200: #ebc6cf;
+  --color-sand-300: #dba9b5;
+  --color-sand-400: #c48d9a;
+  /* accent-400 is a light rose (selection rings, highlights); 500+ is dusty rose for buttons and prices */
+  --color-accent-400: #dc97a6;
+  --color-accent-500: #b65670;
+  --color-accent-600: #9b4259;
+  --color-accent-700: #7b3045;
+  --color-ink-900: #3b2329;
+  --color-ink-700: #5f434a;
+  --color-ink-500: #8d7178;
+  --color-ink-300: #c4aeb3;
 
-  --shadow-soft: 0 1px 2px rgb(29 38 33 / 0.04), 0 8px 24px -8px rgb(29 38 33 / 0.08);
-  --shadow-lift: 0 2px 4px rgb(29 38 33 / 0.05), 0 18px 40px -14px rgb(29 38 33 / 0.28);
+  --shadow-soft: 0 1px 2px rgb(59 35 41 / 0.04), 0 8px 24px -8px rgb(59 35 41 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(59 35 41 / 0.05), 0 18px 40px -14px rgb(59 35 41 / 0.28);
 }
 
 html {

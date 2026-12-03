@@ -7,8 +7,8 @@ export function Logo({ className = 'h-12 w-auto' }: { className?: string }) {
       <text x="190" y="92" textAnchor="middle" fontFamily="'Great Vibes', cursive" fontSize="84" fill="currentColor">
         Amirhanova
       </text>
-      <line x1="95" y1="118" x2="150" y2="118" stroke="#B08D57" strokeWidth="1.6" />
-      <line x1="230" y1="118" x2="285" y2="118" stroke="#B08D57" strokeWidth="1.6" />
+      <line x1="95" y1="118" x2="150" y2="118" stroke="#DC97A6" strokeWidth="1.6" />
+      <line x1="230" y1="118" x2="285" y2="118" stroke="#DC97A6" strokeWidth="1.6" />
       <text x="190" y="123" textAnchor="middle" fontFamily="'Jost', sans-serif" fontWeight="500" fontSize="15" letterSpacing="6" fill="currentColor">
         BAKERY
       </text>

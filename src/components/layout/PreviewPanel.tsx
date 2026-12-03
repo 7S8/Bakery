@@ -39,7 +39,7 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
   }, [restKey])
   const filling = FLAVORS.find((f) => f.id === flavor)
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#fffdf8_0%,#efe8da_58%,#ddd2be_100%)] shadow-soft">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#fffafb_0%,#f8e4e9_58%,#efcdd6_100%)] shadow-soft">
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3 sm:p-4">
         <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase whitespace-nowrap tracking-[0.18em] text-ink-500 backdrop-blur">
           <span className="relative flex h-2 w-2">
@@ -93,9 +93,9 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
             >
               {/* The filling fills the frame; its name and layers sit on a dark shade at the bottom. */}
               <FillingPhoto flavor={flavor} cover radius={0} className="absolute inset-0 h-full w-full" />
-              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_26_22/0.85),rgb(20_26_22/0.2)_48%,transparent_68%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(48_24_32/0.85),rgb(48_24_32/0.2)_48%,transparent_68%)]" />
               <div className="absolute inset-x-4 bottom-3 text-white sm:inset-x-7 sm:bottom-6">
-                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e2c58f] max-lg:hidden">{t('Filling')}</span>
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#f4bfcb] max-lg:hidden">{t('Filling')}</span>
                 <p className="font-display text-xl font-medium leading-tight sm:text-[38px]">{filling && t(filling.label)}</p>
                 <p className="mt-0.5 line-clamp-2 text-xs text-white/85 sm:mt-1 sm:text-sm">{filling && t(filling.description)}</p>
                 <ul className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
