@@ -8,6 +8,7 @@ import { seeded } from '../../lib/random'
 import type { CakeDesign } from '../../types'
 import { unitOutline } from './geometry'
 import { tierPalette } from './Tier'
+import { useT } from '../../i18n'
 
 /**
  * A real 3D cake (WebGL): drag to turn it, it slowly turns by itself until touched.
@@ -43,12 +44,13 @@ export default function Cake3D({ design, className, fallback }: Props) {
     }
   }, [])
 
+  const t = useT()
   useEffect(() => {
     stage.current?.show(design)
   }, [design])
 
   if (failed) return <>{fallback}</>
-  return <div ref={mount} className={className} role="img" aria-label="3D preview of your cake. Drag to turn it." style={{ touchAction: 'pan-y' }} />
+  return <div ref={mount} className={className} role="img" aria-label={t('3D preview of your cake. Drag to turn it.')} style={{ touchAction: 'pan-y' }} />
 }
 
 /* ------------------------------------------------------------------ */

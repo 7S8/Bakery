@@ -45,12 +45,10 @@ export const FILLING_LAYERS: Record<FlavorId, FillingLayer[]> = {
     L('cheesecake', '#CFAF8E', 1.4, 'Milk chocolate cheesecake'),
     L('cream', '#6F4433', 0.9, 'Chocolate cream'),
   ]),
-  honey: stack(L('honey', '#C88A45', 1.1, 'Honey layer'), [L('cream', '#FBF3E3', 0.75, 'Sour cream frosting')], 5),
   nutella: stack(L('sponge', '#3E2219', 3, 'Chocolate sponge'), [
     L('crunch', '#5A3727', 0.8, 'Chocolate crunch'),
     L('cream', '#86583F', 1.3, 'Nutella cream'),
   ]),
-  napoleon: stack(L('pastry', '#E2B874', 1, 'Puff pastry'), [L('custard', '#F6E2AE', 0.85, 'Vanilla custard')], 5),
   'banana-caramel': stack(L('sponge', '#D8B574', 3, 'Banana sponge'), [
     L('caramel', '#B87430', 1.2, 'Salted caramel & banana', { color: '#F3D47E', n: 4, r: 0.55, shape: 'round' }),
     L('crunch', '#5A3727', 0.6, 'Chocolate crunch'),

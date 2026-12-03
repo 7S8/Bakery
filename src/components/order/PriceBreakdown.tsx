@@ -2,10 +2,12 @@ import { GROUP_LABELS } from '../../lib/pricing'
 import { formatPrice } from '../../lib/format'
 import type { PriceBreakdown as Breakdown, PriceGroup } from '../../types'
 import { AnimatedPrice } from '../ui/AnimatedPrice'
+import { useT } from '../../i18n'
 
 const ORDER: PriceGroup[] = ['base', 'tiers', 'design', 'coating', 'decorations', 'touches', 'fulfillment']
 
 export function PriceBreakdown({ pricing, animated = true }: { pricing: Breakdown; animated?: boolean }) {
+  const t = useT()
   return (
     <div className="space-y-4">
       {ORDER.map((group) => {
@@ -15,7 +17,7 @@ export function PriceBreakdown({ pricing, animated = true }: { pricing: Breakdow
         return (
           <div key={group}>
             <div className="mb-1 flex items-baseline justify-between text-[11px] font-semibold uppercase tracking-[0.14em] text-ink-500">
-              <span>{GROUP_LABELS[group]}</span>
+              <span>{t(GROUP_LABELS[group])}</span>
               <span className="tabular-nums">{formatPrice(sum)}</span>
             </div>
             <ul className="space-y-1">
@@ -33,11 +35,11 @@ export function PriceBreakdown({ pricing, animated = true }: { pricing: Breakdow
         )
       })}
       <div className="flex items-baseline justify-between border-t border-dashed border-sand-300 pt-3">
-        <span className="font-display text-xl font-semibold">Total</span>
+        <span className="font-display text-xl font-medium">{t('Total')}</span>
         {animated ? (
-          <AnimatedPrice value={pricing.total} className="font-display text-3xl font-semibold tabular-nums text-accent-600" />
+          <AnimatedPrice value={pricing.total} className="font-display text-3xl font-medium tabular-nums text-accent-600" />
         ) : (
-          <span className="font-display text-3xl font-semibold tabular-nums text-accent-600">{formatPrice(pricing.total)}</span>
+          <span className="font-display text-3xl font-medium tabular-nums text-accent-600">{formatPrice(pricing.total)}</span>
         )}
       </div>
     </div>
