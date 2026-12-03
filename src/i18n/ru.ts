@@ -428,4 +428,10 @@ export const RU: Record<string, string> = {
   'Pink Garden': 'Розовый сад',
   'Vanilla buttercream with hand-piped flowers, pearls and a pink “Happy Birthday”.':
     'Ванильный крем, цветы ручной работы, жемчуг и розовая надпись «Happy Birthday».',
+  'Orchid Princess': 'Принцесса с орхидеями',
+  'Cream rosettes and combed sides, sugar orchids with gold centres and a pink inscription of your choice.':
+    'Кремовые розочки и рифлёные бока, сахарные орхидеи с золотой серединкой и розовая надпись на ваш выбор.',
+  'Blue Cloud': 'Голубое облако',
+  'A tall petite cake in powder-blue buttercream, crowned with swirled cream rosettes.':
+    'Высокий маленький торт в нежно-голубом креме с короной из кремовых завитков.',
 }
