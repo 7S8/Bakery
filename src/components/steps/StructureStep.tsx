@@ -3,7 +3,7 @@ import { ALLERGEN_NOTICE, FLAVORS, SHAPES, SIZES, TIERS } from '../../data/optio
 import { PRESETS } from '../../data/presets'
 import { formatPrice } from '../../lib/format'
 import { calculatePrice, servingsFor } from '../../lib/pricing'
-import { FillingSlice } from '../preview/FillingSlice'
+import { FillingPhoto } from '../preview/FillingPhoto'
 import { CakeThumb } from '../preview/Thumbs'
 import { OptionCard } from '../ui/OptionCard'
 import { Grid, Section } from '../ui/Section'
@@ -99,7 +99,7 @@ export function StructureStep({ design, dispatch }: StepProps) {
                   selected ? 'border-accent-400 ring-1 ring-accent-400 shadow-lift' : 'border-sand-100 shadow-soft hover:border-sand-300',
                 ].join(' ')}
               >
-                <FillingSlice design={{ ...design, flavor: f.id }} detail="thumb" className="h-14 w-[4.5rem] shrink-0" />
+                <FillingPhoto flavor={f.id} decorative className="h-16 w-16 shrink-0 rounded-lg" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium leading-tight">{f.label}</span>
                   <span className="block text-xs text-ink-500">{f.description}</span>

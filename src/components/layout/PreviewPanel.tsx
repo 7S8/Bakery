@@ -5,7 +5,7 @@ import { EXTRAS, FLAVORS, SIZES } from '../../data/options'
 import { servingsFor } from '../../lib/pricing'
 import type { CakeDesign } from '../../types'
 import { CakePreview } from '../preview/CakePreview'
-import { FillingSlice } from '../preview/FillingSlice'
+import { FillingPhoto } from '../preview/FillingPhoto'
 import { AnimatedPrice } from '../ui/AnimatedPrice'
 
 interface Props {
@@ -84,7 +84,7 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <FillingSlice design={design} className="h-full max-h-80 w-full max-w-md min-h-0 flex-1 lg:max-h-none" />
+              <FillingPhoto flavor={flavor} className="aspect-square h-full max-h-80 min-h-0 rounded-xl shadow-lift lg:max-h-[26rem]" />
               <p className="font-display text-xl font-semibold lg:hidden">{filling?.label}</p>
               <div className="hidden w-56 shrink-0 lg:block">
                 <p className="font-display text-2xl font-semibold leading-tight">{filling?.label}</p>
