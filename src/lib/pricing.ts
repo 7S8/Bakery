@@ -76,7 +76,7 @@ export function calculatePrice(design: CakeDesign, fulfillment?: FulfillmentMeth
       id: `tier-${i + 1}`,
       group: 'tiers',
       label: i === 1 ? t('Second tier') : t('Third tier'),
-      amount: EXTRA_TIER_PRICES[i - 1] * size.tierFactor,
+      amount: Math.round((EXTRA_TIER_PRICES[i - 1] * size.tierFactor) / 10) * 10,
     })
   }
 

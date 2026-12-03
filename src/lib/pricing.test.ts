@@ -22,56 +22,56 @@ const total = (d: Partial<CakeDesign>, f?: 'pickup' | 'delivery') => calculatePr
 
 describe('calculatePrice', () => {
   it('prices a plain classic cake at the base price', () => {
-    expect(total({})).toBe(68)
+    expect(total({})).toBe(5500)
     expect(calculatePrice(plain).lines.map((l) => l.id)).toEqual(['base'])
   })
 
   it('adds shape and size', () => {
-    expect(total({ shape: 'heart' })).toBe(80)
-    expect(total({ size: 'small' })).toBe(48)
-    expect(total({ size: 'large', shape: 'square' })).toBe(98)
+    expect(total({ shape: 'heart' })).toBe(6500)
+    expect(total({ size: 'small' })).toBe(3900)
+    expect(total({ size: 'large', shape: 'square' })).toBe(8000)
   })
 
   it('scales additional tiers with size', () => {
-    expect(total({ tiers: 2 })).toBe(68 + 42)
-    expect(total({ tiers: 3 })).toBe(68 + 42 + 34)
-    expect(total({ tiers: 3, size: 'large' })).toBe(92 + 52.5 + 42.5)
-    expect(total({ tiers: 2, size: 'small' })).toBe(48 + 33.6)
+    expect(total({ tiers: 2 })).toBe(5500 + 3400)
+    expect(total({ tiers: 3 })).toBe(5500 + 3400 + 2800)
+    expect(total({ tiers: 3, size: 'large' })).toBe(7500 + 4250 + 3500)
+    expect(total({ tiers: 2, size: 'small' })).toBe(3900 + 2720)
   })
 
   it('charges per-tier items once per tier', () => {
-    expect(total({ tiers: 3, frosting: 'ruffles' }) - total({ tiers: 3 })).toBe(42)
-    expect(total({ tiers: 2, decorations: ['ribbon'] }) - total({ tiers: 2 })).toBe(8)
-    expect(total({ tiers: 2, borderTop: 'lambeth', borderBottom: 'shell' }) - total({ tiers: 2 })).toBe(40)
-    expect(total({ tiers: 2, flavor: 'pistachio-raspberry' }) - total({ tiers: 2 })).toBe(16)
-    expect(total({ tiers: 3, flavor: 'nutella' }) - total({ tiers: 3 })).toBe(6)
+    expect(total({ tiers: 3, frosting: 'ruffles' }) - total({ tiers: 3 })).toBe(3300)
+    expect(total({ tiers: 2, decorations: ['ribbon'] }) - total({ tiers: 2 })).toBe(600)
+    expect(total({ tiers: 2, borderTop: 'lambeth', borderBottom: 'shell' }) - total({ tiers: 2 })).toBe(3200)
+    expect(total({ tiers: 2, flavor: 'pistachio-raspberry' }) - total({ tiers: 2 })).toBe(1300)
+    expect(total({ tiers: 3, flavor: 'nutella' }) - total({ tiers: 3 })).toBe(450)
   })
 
   it('only charges the finish when a coating is chosen', () => {
-    expect(total({ finish: 'textured' })).toBe(68)
-    expect(total({ coating: 'drip', finish: 'textured' })).toBe(68 + 10 + 4)
+    expect(total({ finish: 'textured' })).toBe(5500)
+    expect(total({ coating: 'drip', finish: 'textured' })).toBe(5500 + 800 + 300)
   })
 
   it('charges custom colours once per distinct colour on visible tiers', () => {
-    expect(total({ tierColors: ['#123456', '#123456', '#abcdef'], tiers: 2 }) - total({ tiers: 2 })).toBe(5)
-    expect(total({ tierColors: ['#123456', '#abcdef', '#F4EEE3'], tiers: 2 }) - total({ tiers: 2 })).toBe(10)
-    expect(total({ tierColors: ['#f4eee3', '#F4EEE3', '#F4EEE3'] })).toBe(68)
+    expect(total({ tierColors: ['#123456', '#123456', '#abcdef'], tiers: 2 }) - total({ tiers: 2 })).toBe(400)
+    expect(total({ tierColors: ['#123456', '#abcdef', '#F4EEE3'], tiers: 2 }) - total({ tiers: 2 })).toBe(800)
+    expect(total({ tierColors: ['#f4eee3', '#F4EEE3', '#F4EEE3'] })).toBe(5500)
   })
 
   it('prices decorations, inscription, candles and extras', () => {
-    expect(total({ decorations: ['cherries', 'bow', 'topper'] })).toBe(68 + 9 + 6 + 15)
-    expect(total({ inscription: { ...plain.inscription, text: '  ' } })).toBe(68)
-    expect(total({ inscription: { ...plain.inscription, text: 'Hi' } })).toBe(74)
-    expect(total({ candles: { type: 'classic', count: 8, number: '' } })).toBe(74)
-    expect(total({ candles: { type: 'number', count: 1, number: '30' } })).toBe(77)
-    expect(total({ extras: ['gift-box', 'card'] })).toBe(80)
+    expect(total({ decorations: ['cherries', 'bow', 'topper'] })).toBe(5500 + 700 + 500 + 1200)
+    expect(total({ inscription: { ...plain.inscription, text: '  ' } })).toBe(5500)
+    expect(total({ inscription: { ...plain.inscription, text: 'Hi' } })).toBe(6000)
+    expect(total({ candles: { type: 'classic', count: 8, number: '' } })).toBe(5980)
+    expect(total({ candles: { type: 'number', count: 1, number: '30' } })).toBe(6200)
+    expect(total({ extras: ['gift-box', 'card'] })).toBe(6450)
   })
 
   it('adds delivery to the total but not the subtotal', () => {
     const p = calculatePrice(plain, 'delivery')
-    expect(p.subtotal).toBe(68)
-    expect(p.total).toBe(80)
-    expect(total({}, 'pickup')).toBe(68)
+    expect(p.subtotal).toBe(5500)
+    expect(p.total).toBe(6450)
+    expect(total({}, 'pickup')).toBe(5500)
   })
 
   it('total always equals the sum of the lines', () => {

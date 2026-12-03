@@ -296,6 +296,7 @@ export const RU: Record<string, string> = {
   'Your name': 'Ваше имя',
   'Ana Rose': 'Анна',
   'Phone number': 'Телефон',
+  '+1 555 010 2030': '+7 900 123-45-67',
   Email: 'Email',
   '(optional)': '(необязательно)',
   'How would you like to receive it?': 'Как вы хотите получить торт?',

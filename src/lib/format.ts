@@ -1,7 +1,7 @@
-import { CURRENCY, LOCALE } from '../data/options'
+import { CURRENCY, LOCALE, PRICE_LOCALE } from '../data/options'
 
-const formatter = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2 })
-const formatterWhole = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: CURRENCY, maximumFractionDigits: 0 })
+const formatter = new Intl.NumberFormat(PRICE_LOCALE, { style: 'currency', currency: CURRENCY, minimumFractionDigits: 2 })
+const formatterWhole = new Intl.NumberFormat(PRICE_LOCALE, { style: 'currency', currency: CURRENCY, maximumFractionDigits: 0 })
 
 /** Formats a price; whole amounts are shown without decimals. */
 export function formatPrice(amount: number, { signed = false } = {}): string {
