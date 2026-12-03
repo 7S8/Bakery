@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { FLAVORS, SHAPES, SIZES, SPONGE_COLORS, TIERS } from '../../data/options'
+import { ALLERGEN_NOTICE, FLAVORS, SHAPES, SIZES, SPONGE_COLORS, TIERS } from '../../data/options'
 import { PRESETS } from '../../data/presets'
 import { formatPrice } from '../../lib/format'
 import { calculatePrice, servingsFor } from '../../lib/pricing'
@@ -82,7 +82,7 @@ export function StructureStep({ design, dispatch }: StepProps) {
         </Grid>
       </Section>
 
-      <Section title="Sponge & filling">
+      <Section title="Filling" hint="Priced per tier. Every tier gets the same filling.">
         <div className="grid gap-2.5 sm:grid-cols-2">
           {FLAVORS.map((f) => {
             const selected = design.flavor === f.id
@@ -102,12 +102,14 @@ export function StructureStep({ design, dispatch }: StepProps) {
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium leading-tight">{f.label}</span>
                   <span className="block text-xs text-cocoa-500">{f.description}</span>
+                  <span className="mt-0.5 block text-[11px] text-cocoa-300">Contains: {f.allergens}</span>
                 </span>
-                <span className="text-xs font-medium text-raspberry-500">{f.price ? `${formatPrice(f.price, { signed: true })}/tier` : ''}</span>
+                <span className="shrink-0 self-start text-xs font-medium text-raspberry-500">{f.price ? `${formatPrice(f.price, { signed: true })}/tier` : ''}</span>
               </button>
             )
           })}
         </div>
+        <p className="text-xs text-cocoa-500">{ALLERGEN_NOTICE}</p>
       </Section>
     </div>
   )

@@ -8,7 +8,7 @@ const plain: CakeDesign = {
   shape: 'round',
   size: 'medium',
   tiers: 1,
-  flavor: 'vanilla',
+  flavor: 'vanilla-berries',
   frosting: 'smooth',
   borderTop: 'none',
   borderBottom: 'none',
@@ -43,7 +43,8 @@ describe('calculatePrice', () => {
     expect(total({ tiers: 3, frosting: 'ruffles' }) - total({ tiers: 3 })).toBe(42)
     expect(total({ tiers: 2, decorations: ['ribbon'] }) - total({ tiers: 2 })).toBe(8)
     expect(total({ tiers: 2, borderTop: 'lambeth', borderBottom: 'shell' }) - total({ tiers: 2 })).toBe(40)
-    expect(total({ tiers: 2, flavor: 'pistachio' }) - total({ tiers: 2 })).toBe(16)
+    expect(total({ tiers: 2, flavor: 'pistachio-raspberry' }) - total({ tiers: 2 })).toBe(16)
+    expect(total({ tiers: 3, flavor: 'nutella' }) - total({ tiers: 3 })).toBe(6)
   })
 
   it('only charges the finish when a coating is chosen', () => {

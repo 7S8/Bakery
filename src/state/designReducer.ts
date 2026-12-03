@@ -1,5 +1,5 @@
 import { DEFAULT_DESIGN } from '../data/defaults'
-import { INSCRIPTION_MAX_LENGTH, MAX_CANDLES } from '../data/options'
+import { FLAVORS, INSCRIPTION_MAX_LENGTH, MAX_CANDLES } from '../data/options'
 import type { CakeDesign, DecorationColorKey, DecorationId, ExtraId } from '../types'
 
 export type ColorTarget = 'all' | 0 | 1 | 2
@@ -79,6 +79,7 @@ export function normalizeDesign(input: unknown): CakeDesign {
     ...DEFAULT_DESIGN,
     ...d,
     tierColors: [...colors] as CakeDesign['tierColors'],
+    flavor: FLAVORS.some((f) => f.id === d.flavor) ? (d.flavor as CakeDesign['flavor']) : DEFAULT_DESIGN.flavor,
     decorations: Array.isArray(d.decorations) ? d.decorations : DEFAULT_DESIGN.decorations,
     extras: Array.isArray(d.extras) ? d.extras : DEFAULT_DESIGN.extras,
     decorationColors: { ...DEFAULT_DESIGN.decorationColors, ...d.decorationColors },

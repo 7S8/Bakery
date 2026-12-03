@@ -4,7 +4,7 @@ export const DEFAULT_DESIGN: CakeDesign = {
   shape: 'heart',
   size: 'medium',
   tiers: 1,
-  flavor: 'vanilla',
+  flavor: 'vanilla-berries',
   tierColors: ['#F6C9D2', '#F6C9D2', '#F6C9D2'],
   frosting: 'smooth',
   pipingColor: '#FFFFFF',

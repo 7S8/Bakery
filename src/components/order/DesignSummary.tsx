@@ -3,7 +3,7 @@ import type { CakeDesign } from '../../types'
 
 export function DesignSummary({ design, onEdit }: { design: CakeDesign; onEdit?: (step: number) => void }) {
   const stepFor: Record<string, number> = {
-    Structure: 0, Serves: 0, Flavour: 0, Colours: 1, Frosting: 2, Piping: 2, Coating: 3, Decorations: 4,
+    Structure: 0, Serves: 0, Filling: 0, Colours: 1, Frosting: 2, Piping: 2, Coating: 3, Decorations: 4,
     Inscription: 5, Candles: 5, Extras: 5, 'Card message': 5,
   }
   return (

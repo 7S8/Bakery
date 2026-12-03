@@ -1,7 +1,16 @@
 export type ShapeId = 'round' | 'square' | 'heart'
 export type SizeId = 'small' | 'medium' | 'large'
 export type TierCount = 1 | 2 | 3
-export type FlavorId = 'vanilla' | 'chocolate' | 'red-velvet' | 'pistachio' | 'lemon'
+export type FlavorId =
+  | 'vanilla-berries'
+  | 'black-forest'
+  | 'pistachio-raspberry'
+  | 'tropical'
+  | 'snickers'
+  | 'nutella'
+  | 'banana-caramel'
+  | 'honey'
+  | 'napoleon'
 export type FrostingStyleId = 'smooth' | 'combed' | 'palette' | 'ruffles' | 'semi-naked'
 export type BorderStyleId = 'none' | 'shell' | 'beads' | 'ruffle' | 'rosettes' | 'lambeth'
 export type CoatingTypeId = 'none' | 'drip' | 'ganache' | 'cream'

@@ -40,7 +40,7 @@ export const PRESETS: Preset[] = [
     design: make({
       shape: 'round',
       tiers: 2,
-      flavor: 'chocolate',
+      flavor: 'black-forest',
       tierColors: ['#F6E7CF', '#F6E7CF', '#F6E7CF'],
       pipingColor: '#FBF0DC',
       borderTop: 'rosettes',
@@ -58,7 +58,7 @@ export const PRESETS: Preset[] = [
     design: make({
       shape: 'round',
       tiers: 3,
-      flavor: 'lemon',
+      flavor: 'tropical',
       tierColors: ['#D9CBEB', '#FFFDFB', '#D9CBEB'],
       frosting: 'palette',
       pipingColor: '#FFFFFF',
