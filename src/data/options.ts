@@ -72,22 +72,40 @@ export const EXTRA_TIER_PRICES = [42, 34]
 /** Extra servings that the 2nd and 3rd tier add, relative to the base size. */
 export const EXTRA_TIER_SERVINGS = [0.6, 0.35]
 
-export const FLAVORS: Option<FlavorId>[] = [
-  { id: 'vanilla', label: 'Madagascar vanilla', description: 'Vanilla bean sponge, berry jam', price: 0 },
-  { id: 'chocolate', label: 'Double chocolate', description: 'Cocoa sponge, dark ganache', price: 0 },
-  { id: 'red-velvet', label: 'Red velvet', description: 'Velvet sponge, cream cheese', price: 4 },
-  { id: 'lemon', label: 'Lemon & elderflower', description: 'Zesty sponge, lemon curd', price: 3 },
-  { id: 'pistachio', label: 'Pistachio & raspberry', description: 'Nutty sponge, fresh raspberry', price: 8 },
+export interface FlavorOption extends Option<FlavorId> {
+  /** Main allergens, shown to the customer before ordering. */
+  allergens: string
+}
+
+/** Cake fillings. The price is a surcharge charged once per tier. */
+export const FLAVORS: FlavorOption[] = [
+  { id: 'vanilla-berries', label: 'Vanilla Berries', description: 'Vanilla sponge, mixed-berry jelly, white chocolate cheesecake, vanilla cream', price: 0, allergens: 'milk, eggs, gluten' },
+  { id: 'black-forest', label: 'Black Forest', description: 'Chocolate sponge, cherry confit, milk chocolate cheesecake, chocolate cream', price: 0, allergens: 'milk, eggs, gluten, gelatine' },
+  { id: 'honey', label: 'Honey Cake', description: 'Buckwheat-honey layers soaked in a light sour cream frosting', price: 0, allergens: 'milk, eggs, gluten' },
+  { id: 'nutella', label: 'Nutella', description: 'Chocolate sponge, crunchy chocolate layer, rich Nutella cream', price: 2, allergens: 'milk, eggs, gluten, hazelnuts, soy' },
+  { id: 'napoleon', label: 'Napoleon', description: 'Crisp puff pastry layered with vanilla custard cream', price: 3, allergens: 'milk, eggs, gluten' },
+  { id: 'banana-caramel', label: 'Banana Caramel', description: 'Banana sponge, salted caramel with fresh banana, chocolate crunch, vanilla cream', price: 3, allergens: 'milk, eggs, gluten, gelatine' },
+  { id: 'snickers', label: 'Snickers', description: 'Chocolate sponge, vanilla cheesecake, salted peanut caramel, caramel cream', price: 4, allergens: 'milk, eggs, gluten, peanuts, gelatine' },
+  { id: 'tropical', label: 'Tropical', description: 'Coconut sponge, mango–passion fruit jelly with pineapple, coconut crunch and cream', price: 4, allergens: 'milk, eggs, gluten, coconut, gelatine' },
+  { id: 'pistachio-raspberry', label: 'Pistachio Raspberry', description: 'Pistachio sponge, raspberry jelly, pistachio cheesecake, pistachio cream', price: 8, allergens: 'milk, eggs, gluten, pistachios' },
 ]
 
 /** Sponge colour shown through a semi-naked finish. */
 export const SPONGE_COLORS: Record<FlavorId, string> = {
-  vanilla: '#F1D9A7',
-  chocolate: '#6A3F2C',
-  'red-velvet': '#A8323C',
-  lemon: '#F3DE8E',
-  pistachio: '#C7CF94',
+  'vanilla-berries': '#F1D9A7',
+  'black-forest': '#4E2C22',
+  honey: '#D9A55A',
+  nutella: '#6A4030',
+  napoleon: '#E9C98C',
+  'banana-caramel': '#E3C78A',
+  snickers: '#5A3527',
+  tropical: '#F3EAD3',
+  'pistachio-raspberry': '#B9C98A',
 }
+
+/** Applies to every product, whatever the filling. */
+export const ALLERGEN_NOTICE =
+  'All cakes may contain traces of peanuts, soy, nuts, sesame, fish, eggs, milk and gluten due to shared kitchen equipment.'
 
 /* ------------------------------------------------------------------ */
 /* Step 2 — Colours                                                    */

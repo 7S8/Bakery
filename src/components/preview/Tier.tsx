@@ -55,8 +55,8 @@ export function tierPalette(design: CakeDesign, index: number) {
     base,
     coated,
     semiNaked,
-    sponge: SPONGE_COLORS[design.flavor],
-    side: coated ? design.coatingColor : semiNaked ? SPONGE_COLORS[design.flavor] : base,
+    sponge: SPONGE_COLORS[design.flavor] ?? '#F1D9A7',
+    side: coated ? design.coatingColor : semiNaked ? (SPONGE_COLORS[design.flavor] ?? '#F1D9A7') : base,
     top: design.coating !== 'none' ? design.coatingColor : semiNaked ? lighten(base, 0.25) : base,
   }
 }

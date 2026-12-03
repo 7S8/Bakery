@@ -40,5 +40,6 @@ describe('designReducer', () => {
   it('normalises stored designs', () => {
     expect(normalizeDesign({ shape: 'round', tierColors: ['#fff'] }).tierColors).toEqual(DEFAULT_DESIGN.tierColors)
     expect(normalizeDesign(null)).toEqual(DEFAULT_DESIGN)
+    expect(normalizeDesign({ flavor: 'red-velvet' }).flavor).toBe(DEFAULT_DESIGN.flavor)
   })
 })

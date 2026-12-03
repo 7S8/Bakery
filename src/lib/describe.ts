@@ -39,7 +39,8 @@ export function describeDesign(d: CakeDesign): SummaryRow[] {
   const rows: SummaryRow[] = [
     { label: 'Structure', value: `${label(SHAPES, d.shape)} · ${label(TIERS, d.tiers)} · ${size.label} Ø ${size.diameterCm} cm` },
     { label: 'Serves', value: `About ${servingsFor(d)} guests` },
-    { label: 'Flavour', value: label(FLAVORS, d.flavor) },
+    { label: 'Filling', value: label(FLAVORS, d.flavor) },
+    { label: 'Allergens', value: FLAVORS.find((f) => f.id === d.flavor)?.allergens ?? '' },
     {
       label: 'Colours',
       value: sameColor ? colorName(CAKE_COLORS, colors[0]) : colors.map((c, i) => `${tierNames[i]}: ${colorName(CAKE_COLORS, c)}`).join(', '),
