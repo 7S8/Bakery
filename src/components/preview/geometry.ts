@@ -108,9 +108,9 @@ export interface TierGeom {
   depthAt: (y: number) => number
 }
 
-export function makeTier(shape: ShapeId, index: number, w: number, h: number, cx: number, topY: number): TierGeom {
+export function makeTier(shape: ShapeId, index: number, w: number, h: number, cx: number, topY: number, tilt = TILT, perspective = PERSPECTIVE): TierGeom {
   const half = w / 2
-  const project = (p: UnitPt): Pt => ({ x: cx + p.x * half * (1 + PERSPECTIVE * p.z), y: topY + p.z * half * TILT })
+  const project = (p: UnitPt): Pt => ({ x: cx + p.x * half * (1 + perspective * p.z), y: topY + p.z * half * tilt })
   const top = unitOutline(shape).map(project)
 
   let iL = 0
@@ -143,7 +143,7 @@ export function makeTier(shape: ShapeId, index: number, w: number, h: number, cx
     top,
     front,
     project,
-    depthAt: (y: number) => Math.max(-1, Math.min(1, (y - topY) / (half * TILT))),
+    depthAt: (y: number) => Math.max(-1, Math.min(1, (y - topY) / (half * tilt))),
   }
 }
 

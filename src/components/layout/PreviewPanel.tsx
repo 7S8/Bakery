@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { layerLegend } from '../../data/fillings'
 import { EXTRAS, FLAVORS, SIZES } from '../../data/options'
@@ -7,6 +7,9 @@ import type { CakeDesign } from '../../types'
 import { CakePreview } from '../preview/CakePreview'
 import { FillingPhoto } from '../preview/FillingPhoto'
 import { AnimatedPrice } from '../ui/AnimatedPrice'
+
+// three.js is large: load it only when the preview is shown.
+const Cake3D = lazy(() => import('../preview/Cake3D'))
 
 interface Props {
   design: CakeDesign
@@ -73,7 +76,9 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
         <AnimatePresence mode="wait" initial={false}>
           {view === 'outside' ? (
             <motion.div key="outside" className="absolute inset-0" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-              <CakePreview design={design} className="h-full w-full" />
+              <Suspense fallback={<CakePreview design={design} className="h-full w-full" />}>
+                <Cake3D design={design} className="h-full w-full" fallback={<CakePreview design={design} className="h-full w-full" />} />
+              </Suspense>
             </motion.div>
           ) : (
             <motion.div

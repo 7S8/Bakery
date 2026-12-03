@@ -53,18 +53,21 @@ export function Cherry({ x, y, k, flip = false }: { x: number; y: number; k: num
 export function Strawberry({ x, y, k, rotate = 0 }: { x: number; y: number; k: number; rotate?: number }) {
   const { url } = useRender()
   const seeds = [
-    [-4, -14], [2, -16], [5, -10], [-1, -9], [-6, -7], [3, -4], [-3, -3], [6, -15],
+    [-4, -15], [1, -17], [5, -12], [0, -11], [-5, -9], [3, -6], [-2, -5], [6, -17], [-7, -14], [7, -8], [-1, -20], [4, -20],
   ]
   return (
     <g transform={at(x, y, k, rotate)}>
-      <ellipse cx={0} cy={0.5} rx={9} ry={2.6} fill="#2a211c" opacity={0.16} />
-      <path d="M0 -24 C 9 -22 12 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12 -11 -9 -22 0 -24 Z" fill="#D3233F" />
-      <path d="M0 -24 C 9 -22 12 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12 -11 -9 -22 0 -24 Z" fill={url('sphere')} />
+      <ellipse cx={0} cy={0.5} rx={9} ry={2.6} fill="#2a211c" opacity={0.2} />
+      <path d="M0 -25 C 9.5 -23 12.5 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12.5 -11 -9.5 -23 0 -25 Z" fill="#B3152B" />
+      <path d="M0 -25 C 9.5 -23 12.5 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12.5 -11 -9.5 -23 0 -25 Z" fill={url('sphere')} />
       {seeds.map(([sx, sy], i) => (
-        <ellipse key={i} cx={sx} cy={sy} rx={0.7} ry={1.1} fill="#F6D77A" />
+        <g key={i}>
+          <ellipse cx={sx} cy={sy} rx={0.9} ry={1.3} fill="#7A0D1C" opacity={0.6} />
+          <ellipse cx={sx} cy={sy + 0.2} rx={0.45} ry={0.7} fill="#E9C56A" />
+        </g>
       ))}
-      <path d="M-8 -2 L-3 -6 L0 -1 L3 -6 L8 -2 L4 1 L-4 1 Z" fill="#5E8C4A" />
-      <ellipse cx={-3} cy={-17} rx={1.6} ry={3} fill="#fff" opacity={0.45} transform="rotate(20 -3 -17)" />
+      <path d="M-9 -1 C -6 -5 -4 -4 -3 -7 C -1 -3 1 -3 3 -7 C 4 -4 6 -5 9 -1 C 5 1 2 0 0 2 C -2 0 -5 1 -9 -1 Z" fill="#3F6B2E" />
+      <path d="M-1 1 C 0 3 1 4 1.5 6" stroke="#3F6B2E" strokeWidth={1.4} strokeLinecap="round" fill="none" transform="rotate(180 0 1)" />
     </g>
   )
 }
@@ -212,12 +215,12 @@ export function NumberCandle({ x, y, k, digit }: { x: number; y: number; k: numb
         x={0}
         y={0}
         textAnchor="middle"
-        fontFamily="Jost, sans-serif"
-        fontWeight={600}
-        fontSize={50}
-        fill={url('pink-gloss')}
-        stroke="#fff"
-        strokeWidth={2.6}
+        fontFamily="'Cormorant Garamond', serif"
+        fontWeight={700}
+        fontSize={54}
+        fill={url('gold')}
+        stroke="#9C7A3C"
+        strokeWidth={0.8}
         paintOrder="stroke"
         style={{ letterSpacing: 0 }}
       >

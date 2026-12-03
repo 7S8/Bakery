@@ -80,7 +80,8 @@ export function normalizeDesign(input: unknown): CakeDesign {
     ...d,
     tierColors: [...colors] as CakeDesign['tierColors'],
     flavor: FLAVORS.some((f) => f.id === d.flavor) ? (d.flavor as CakeDesign['flavor']) : DEFAULT_DESIGN.flavor,
-    decorations: Array.isArray(d.decorations) ? d.decorations : DEFAULT_DESIGN.decorations,
+    // Decorations are no longer offered: drafts saved earlier start without them.
+    decorations: [],
     extras: Array.isArray(d.extras) ? d.extras : DEFAULT_DESIGN.extras,
     decorationColors: { ...DEFAULT_DESIGN.decorationColors, ...d.decorationColors },
     inscription: { ...DEFAULT_DESIGN.inscription, ...d.inscription },
