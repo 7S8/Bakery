@@ -40,7 +40,7 @@ export function Cherry({ x, y, k, flip = false }: { x: number; y: number; k: num
   const { url } = useRender()
   return (
     <g transform={at(x, y, k) + (flip ? ' scale(-1 1)' : '')}>
-      <ellipse cx={0.5} cy={0.5} rx={7} ry={2.2} fill="#3a1d22" opacity={0.18} />
+      <ellipse cx={0.5} cy={0.5} rx={7} ry={2.2} fill="#2a211c" opacity={0.18} />
       <path d="M0 -11.5 C 1 -17 3.5 -23 9.5 -27" stroke="#5B3A1E" strokeWidth={1.5} fill="none" strokeLinecap="round" />
       <path d="M9.5 -27 c 2 -1 4 -1 5.5 0.5 c -2 1.2 -4 1.2 -5.5 -0.5z" fill="#7E9B63" />
       <circle cx={0} cy={-6.8} r={7} fill="#B3122E" />
@@ -57,7 +57,7 @@ export function Strawberry({ x, y, k, rotate = 0 }: { x: number; y: number; k: n
   ]
   return (
     <g transform={at(x, y, k, rotate)}>
-      <ellipse cx={0} cy={0.5} rx={9} ry={2.6} fill="#3a1d22" opacity={0.16} />
+      <ellipse cx={0} cy={0.5} rx={9} ry={2.6} fill="#2a211c" opacity={0.16} />
       <path d="M0 -24 C 9 -22 12 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12 -11 -9 -22 0 -24 Z" fill="#D3233F" />
       <path d="M0 -24 C 9 -22 12 -11 9 -3 C 6 1.5 -6 1.5 -9 -3 C -12 -11 -9 -22 0 -24 Z" fill={url('sphere')} />
       {seeds.map(([sx, sy], i) => (
@@ -75,7 +75,7 @@ export function Macaron({ x, y, k, i = 0, rotate = 0 }: { x: number; y: number; 
   const c = MACARON_COLORS[i % MACARON_COLORS.length]
   return (
     <g transform={at(x, y, k, rotate)}>
-      <ellipse cx={0} cy={0.5} rx={13} ry={3} fill="#3a1d22" opacity={0.16} />
+      <ellipse cx={0} cy={0.5} rx={13} ry={3} fill="#2a211c" opacity={0.16} />
       <path d="M-12 -2 C -12 2 12 2 12 -2 L 12 -6 L -12 -6 Z" fill={darken(c, 0.12)} />
       <path d="M-12.5 -6 h25" stroke={darken(c, 0.2)} strokeWidth={1.6} strokeDasharray="1.4 1.1" />
       <rect x={-11} y={-10} width={22} height={4} rx={2} fill="#FFF6EA" />
@@ -182,7 +182,7 @@ export function Candle({ x, y, k, i, type }: { x: number; y: number; k: number; 
   if (type === 'gold') {
     return (
       <g transform={at(x, y, k)}>
-        <ellipse cx={0} cy={0.5} rx={4} ry={1.4} fill="#3a1d22" opacity={0.2} />
+        <ellipse cx={0} cy={0.5} rx={4} ry={1.4} fill="#2a211c" opacity={0.2} />
         <path d="M-2.4 0 L-1.6 -52 L1.6 -52 L2.4 0 Z" fill={url('gold')} />
         <path d="M-0.8 -2 L-0.4 -50" stroke="#fff" strokeWidth={0.7} opacity={0.6} />
         <path d="M0 -52 v-4" stroke="#3a2a22" strokeWidth={0.9} />
@@ -193,7 +193,7 @@ export function Candle({ x, y, k, i, type }: { x: number; y: number; k: number; 
   const color = CANDLE_COLORS[i % CANDLE_COLORS.length]
   return (
     <g transform={at(x, y, k)}>
-      <ellipse cx={0} cy={0.5} rx={4.5} ry={1.5} fill="#3a1d22" opacity={0.2} />
+      <ellipse cx={0} cy={0.5} rx={4.5} ry={1.5} fill="#2a211c" opacity={0.2} />
       <rect x={-2.7} y={-38} width={5.4} height={38} rx={1.4} fill={color} />
       <rect x={-2.7} y={-38} width={5.4} height={38} rx={1.4} fill={url('stripes')} />
       <rect x={-2.7} y={-38} width={2} height={38} rx={1} fill="#fff" opacity={0.25} />
@@ -207,7 +207,7 @@ export function NumberCandle({ x, y, k, digit }: { x: number; y: number; k: numb
   const { url } = useRender()
   return (
     <g transform={at(x, y, k)}>
-      <ellipse cx={0} cy={0.5} rx={12} ry={2.6} fill="#3a1d22" opacity={0.18} />
+      <ellipse cx={0} cy={0.5} rx={12} ry={2.6} fill="#2a211c" opacity={0.18} />
       <text
         x={0}
         y={0}

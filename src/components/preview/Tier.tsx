@@ -102,7 +102,7 @@ const borderSpacing: Record<Exclude<BorderStyleId, 'none'>, number> = {
 function PipeElement({ style, s, k, color }: { style: BorderStyleId; s: Sample; k: number; color: string }) {
   const { url } = useRender()
   const deg = (s.angle * 180) / Math.PI
-  const dark = darken(color, 0.16)
+  const dark = darken(color, 0.1)
   const tr = `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) rotate(${deg.toFixed(1)}) scale(${k.toFixed(3)})`
   switch (style) {
     case 'shell':
@@ -475,7 +475,7 @@ function TopInscription({ g, design }: { g: TierGeom; design: CakeDesign }) {
   const longest = Math.max(...lines.map((l) => l.length))
   const maxW = g.w * (g.shape === 'heart' ? 0.52 : 0.64)
   const fs = Math.min(30 * sizeK(g, 0.6, 1.1), maxW / (longest * CHAR_FACTOR[design.inscription.font]))
-  const c = g.project({ x: 0, z: g.shape === 'heart' ? 0.12 : 0.3 })
+  const c = g.project({ x: 0, z: g.shape === 'heart' ? -0.02 : 0.3 })
   const color = design.inscription.color
   const lineH = fs * 1.02
   return (
@@ -484,7 +484,7 @@ function TopInscription({ g, design }: { g: TierGeom; design: CakeDesign }) {
         const y = (i - (lines.length - 1) / 2) * lineH + fs * 0.32
         return (
           <g key={i}>
-            <text x={0.6} y={y + 1.2} textAnchor="middle" fontSize={fs} fill="#3a1d22" opacity={0.18} {...textProps(st)}>
+            <text x={0.6} y={y + 1.2} textAnchor="middle" fontSize={fs} fill="#2a211c" opacity={0.18} {...textProps(st)}>
               {line}
             </text>
             <text x={0} y={y} textAnchor="middle" fontSize={fs} fill={color} {...textProps(st)} {...outlineFor(color, tierPalette(design, g.index).top)}>
@@ -546,7 +546,7 @@ function FrontInscription({ g, design, ribbonTop }: { g: TierGeom; design: CakeD
 /* ------------------------------------------------------------------ */
 
 export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: TierGeom; design: CakeDesign; isTop: boolean }) {
-  const { id, url } = useRender()
+  const { id, url, animated } = useRender()
   const pal = tierPalette(design, g.index)
   const side = bandPath(g.front, 0, g.h)
   const clip = id(`side-${g.index}`)
@@ -640,7 +640,13 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
           <rect x={xs[0]} y={minY - 4} width={xs[1] - xs[0]} height={maxY - minY + 8} fill={url('gloss')} />
         )}
         <rect x={xs[0] - 2} y={minY - 6} width={xs[1] - xs[0] + 4} height={maxY - minY + 12} fill={url(g.shape === 'square' ? 'shade-square' : 'shade-round')} />
+        <path d={side} fill={url('side-vert')} />
+        {animated && design.coating !== 'ganache' && (
+          <rect x={xs[0]} y={minY - 6} width={xs[1] - xs[0]} height={maxY - minY + 12} filter={url('grain')} opacity={0.14} style={{ mixBlendMode: 'multiply' }} />
+        )}
       </g>
+      {/* light catching the front top edge */}
+      <path d={toPath(shift(g.front, 0.8))} stroke="#fff" strokeWidth={1.3} opacity={0.55} fill="none" />
 
       {/* Bottom piping */}
       {borderItems(g, design.borderBottom, piping, 'bottom', `bb${g.index}`).map((it) => (
@@ -664,7 +670,7 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
       <path d={toPath(g.top, true)} fill="none" stroke={darken(pal.top, 0.1)} strokeWidth={0.8} opacity={0.4} />
 
       {/* Shadow of the tier above */}
-      {upper && <path d={toPath(shift(upper.top, upper.h + 3), true)} fill="#3a1d22" opacity={0.2} filter={url('blur')} />}
+      {upper && <path d={toPath(shift(upper.top, upper.h + 3), true)} fill="#2a211c" opacity={0.2} filter={url('blur')} />}
 
       {has(design, 'sprinkles') && (
         <AnimatePresence>
@@ -696,7 +702,7 @@ export function CreamDollop({ x, y, k, color }: { x: number; y: number; k: numbe
   const dark = darken(color, 0.16)
   return (
     <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k.toFixed(3)})`}>
-      <ellipse cx={0} cy={0.8} rx={8.5} ry={2.6} fill="#3a1d22" opacity={0.12} />
+      <ellipse cx={0} cy={0.8} rx={8.5} ry={2.6} fill="#2a211c" opacity={0.12} />
       <path d="M-8.5 0 C -9.5 -6 -4 -10.5 0 -13.5 C 4 -10.5 9.5 -6 8.5 0 C 4 2 -4 2 -8.5 0 Z" fill={color} stroke={dark} strokeWidth={0.6} />
       <path d="M-6.5 -2.5 C -2 -5.5 2.5 -5.5 6.5 -2.5 M-4.5 -6.6 C -1.5 -9 1.6 -9 4.5 -6.6 M-2 -10.4 C -0.6 -11.4 0.8 -11.4 2 -10.4" stroke={dark} strokeWidth={0.7} fill="none" strokeLinecap="round" />
       <ellipse cx={-3} cy={-7} rx={1.6} ry={2.6} fill="#fff" opacity={0.5} transform="rotate(30 -3 -7)" />
@@ -827,7 +833,7 @@ export function frontLayerItems(g: TierGeom, design: CakeDesign, isTop: boolean,
   }
 
   if (design.inscription.placement === 'top' && design.inscription.text.trim()) {
-    const c = g.project({ x: 0, z: g.shape === 'heart' ? 0.12 : 0.3 })
+    const c = g.project({ x: 0, z: g.shape === 'heart' ? -0.02 : 0.3 })
     items.push({ key: 'top-text', y: c.y, node: <TopInscription g={g} design={design} /> })
   }
 

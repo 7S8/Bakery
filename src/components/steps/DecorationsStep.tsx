@@ -46,7 +46,7 @@ export function DecorationsStep({ design, dispatch }: StepProps) {
             <button
               type="button"
               onClick={() => dispatch({ type: 'patch', patch: { decorations: [] } })}
-              className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-raspberry-500 transition hover:bg-blush-100"
+              className="shrink-0 rounded-full px-3 py-1.5 text-sm font-medium text-accent-500 transition hover:bg-sand-100"
             >
               Remove all
             </button>

@@ -153,27 +153,27 @@ function Stand({ layout }: { layout: CakeLayout }) {
   return (
     <g>
       {/* table shadow */}
-      <ellipse cx={cx} cy={y + 74} rx={rx * 0.62} ry={10} fill="#5e3d45" opacity={0.14} />
+      <ellipse cx={cx} cy={y + 74} rx={rx * 0.62} ry={10} fill="#3a322c" opacity={0.14} />
       {/* foot */}
-      <ellipse cx={cx} cy={y + 70} rx={56} ry={11} fill="#F3E6E1" />
-      <path d={`M${cx - 56} ${y + 70} a56 11 0 0 0 112 0 v-4 a56 11 0 0 1 -112 0 z`} fill="#E4CFC9" />
-      <ellipse cx={cx} cy={y + 66} rx={56} ry={11} fill="#FFFDFB" />
+      <ellipse cx={cx} cy={y + 70} rx={56} ry={11} fill="#EEEAE4" />
+      <path d={`M${cx - 56} ${y + 70} a56 11 0 0 0 112 0 v-4 a56 11 0 0 1 -112 0 z`} fill="#D8D1C7" />
+      <ellipse cx={cx} cy={y + 66} rx={56} ry={11} fill="#FFFFFF" />
       {/* stem */}
-      <path d={`M${cx - 15} ${y + 14} C ${cx - 10} ${y + 36} ${cx - 22} ${y + 60} ${cx - 24} ${y + 66} L ${cx + 24} ${y + 66} C ${cx + 22} ${y + 60} ${cx + 10} ${y + 36} ${cx + 15} ${y + 14} Z`} fill="#F4E4DF" />
+      <path d={`M${cx - 15} ${y + 14} C ${cx - 10} ${y + 36} ${cx - 22} ${y + 60} ${cx - 24} ${y + 66} L ${cx + 24} ${y + 66} C ${cx + 22} ${y + 60} ${cx + 10} ${y + 36} ${cx + 15} ${y + 14} Z`} fill="#EAE5DE" />
       <path d={`M${cx - 15} ${y + 14} C ${cx - 10} ${y + 36} ${cx - 22} ${y + 60} ${cx - 24} ${y + 66} L ${cx - 12} ${y + 66} C ${cx - 8} ${y + 50} ${cx - 4} ${y + 30} ${cx - 6} ${y + 14} Z`} fill="#fff" opacity={0.9} />
-      <path d={`M${cx + 15} ${y + 14} C ${cx + 10} ${y + 36} ${cx + 22} ${y + 60} ${cx + 24} ${y + 66} L ${cx + 16} ${y + 66} C ${cx + 14} ${y + 50} ${cx + 8} ${y + 30} ${cx + 9} ${y + 14} Z`} fill="#DCC4BD" />
+      <path d={`M${cx + 15} ${y + 14} C ${cx + 10} ${y + 36} ${cx + 22} ${y + 60} ${cx + 24} ${y + 66} L ${cx + 16} ${y + 66} C ${cx + 14} ${y + 50} ${cx + 8} ${y + 30} ${cx + 9} ${y + 14} Z`} fill="#CFC6BA" />
       {/* plate */}
-      <path d={`M${cx - rx} ${y + 2} a${rx} ${ry} 0 0 0 ${rx * 2} 0 v8 a${rx} ${ry} 0 0 1 ${-rx * 2} 0 z`} fill="#EBDAD4" />
-      <path d={`M${cx - rx} ${y + 10} a${rx} ${ry} 0 0 0 ${rx * 2} 0`} fill="none" stroke="#D9C2BB" strokeWidth={1} />
-      <ellipse cx={cx} cy={y + 2} rx={rx} ry={ry} fill="#FFFDFB" />
-      <ellipse cx={cx} cy={y + 2} rx={rx - 7} ry={ry - 2.4} fill="none" stroke="#F1E3DE" strokeWidth={1.4} />
+      <path d={`M${cx - rx} ${y + 2} a${rx} ${ry} 0 0 0 ${rx * 2} 0 v8 a${rx} ${ry} 0 0 1 ${-rx * 2} 0 z`} fill="#E2DCD3" />
+      <path d={`M${cx - rx} ${y + 10} a${rx} ${ry} 0 0 0 ${rx * 2} 0`} fill="none" stroke="#CEC4B8" strokeWidth={1} />
+      <ellipse cx={cx} cy={y + 2} rx={rx} ry={ry} fill="#FFFFFF" />
+      <ellipse cx={cx} cy={y + 2} rx={rx - 7} ry={ry - 2.4} fill="none" stroke="#ECE7E0" strokeWidth={1.4} />
       {/* contact shadow under the cake */}
       <path
         d={(() => {
           const pts = base.top.map((p) => ({ x: p.x, y: p.y + base.h + 3 }))
           return 'M' + pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join('L') + 'Z'
         })()}
-        fill="#3a1d22"
+        fill="#2a211c"
         opacity={0.22}
         filter={url('shadow-blur')}
       />
@@ -192,21 +192,31 @@ export function Defs() {
         <feGaussianBlur stdDeviation="3.5" />
       </filter>
       <linearGradient id={id('shade-round')} x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor="#2a0f16" stopOpacity="0.32" />
-        <stop offset="0.14" stopColor="#2a0f16" stopOpacity="0.08" />
+        <stop offset="0" stopColor="#20160f" stopOpacity="0.32" />
+        <stop offset="0.14" stopColor="#20160f" stopOpacity="0.08" />
         <stop offset="0.34" stopColor="#ffffff" stopOpacity="0.2" />
         <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.04" />
-        <stop offset="0.8" stopColor="#2a0f16" stopOpacity="0.1" />
-        <stop offset="1" stopColor="#2a0f16" stopOpacity="0.34" />
+        <stop offset="0.8" stopColor="#20160f" stopOpacity="0.1" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.34" />
       </linearGradient>
       <linearGradient id={id('shade-square')} x1="0" x2="1" y1="0" y2="0">
-        <stop offset="0" stopColor="#2a0f16" stopOpacity="0.3" />
-        <stop offset="0.05" stopColor="#2a0f16" stopOpacity="0.06" />
+        <stop offset="0" stopColor="#20160f" stopOpacity="0.3" />
+        <stop offset="0.05" stopColor="#20160f" stopOpacity="0.06" />
         <stop offset="0.3" stopColor="#ffffff" stopOpacity="0.12" />
         <stop offset="0.7" stopColor="#ffffff" stopOpacity="0.02" />
-        <stop offset="0.95" stopColor="#2a0f16" stopOpacity="0.1" />
-        <stop offset="1" stopColor="#2a0f16" stopOpacity="0.3" />
+        <stop offset="0.95" stopColor="#20160f" stopOpacity="0.1" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.3" />
       </linearGradient>
+      <linearGradient id={id('side-vert')} x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#fff" stopOpacity="0.22" />
+        <stop offset="0.07" stopColor="#fff" stopOpacity="0" />
+        <stop offset="0.72" stopColor="#20160f" stopOpacity="0" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.16" />
+      </linearGradient>
+      <filter id={id('grain')} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.5  0 0 0 0 0.45  0 0 0 0 0.4  0 0 0 1.4 -0.45" />
+      </filter>
       <linearGradient id={id('gloss')} x1="0" x2="1" y1="0" y2="0">
         <stop offset="0.22" stopColor="#fff" stopOpacity="0" />
         <stop offset="0.29" stopColor="#fff" stopOpacity="0.42" />
@@ -216,7 +226,7 @@ export function Defs() {
       <radialGradient id={id('top-shine')} cx="0.42" cy="0.35" r="0.7">
         <stop offset="0" stopColor="#fff" stopOpacity="0.38" />
         <stop offset="0.6" stopColor="#fff" stopOpacity="0.06" />
-        <stop offset="1" stopColor="#2a0f16" stopOpacity="0.08" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.08" />
       </radialGradient>
       <radialGradient id={id('top-gloss')} cx="0.35" cy="0.3" r="0.3">
         <stop offset="0" stopColor="#fff" stopOpacity="0.45" />
@@ -225,12 +235,12 @@ export function Defs() {
       <radialGradient id={id('sphere')} cx="0.35" cy="0.3" r="0.75">
         <stop offset="0" stopColor="#fff" stopOpacity="0.55" />
         <stop offset="0.35" stopColor="#fff" stopOpacity="0.05" />
-        <stop offset="1" stopColor="#2a0f16" stopOpacity="0.35" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.35" />
       </radialGradient>
       <radialGradient id={id('sphere-soft')} cx="0.38" cy="0.32" r="0.75">
         <stop offset="0" stopColor="#fff" stopOpacity="0.45" />
         <stop offset="0.5" stopColor="#fff" stopOpacity="0" />
-        <stop offset="1" stopColor="#2a0f16" stopOpacity="0.16" />
+        <stop offset="1" stopColor="#20160f" stopOpacity="0.16" />
       </radialGradient>
       <linearGradient id={id('gold')} x1="0" x2="1" y1="0" y2="1">
         <stop offset="0" stopColor="#F7E2A6" />

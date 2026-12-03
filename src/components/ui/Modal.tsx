@@ -27,7 +27,7 @@ export function Modal({ open, onClose, children, label, variant = 'center' }: Pr
     <AnimatePresence>
       {open && (
         <motion.div className="fixed inset-0 z-50" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-          <div className="absolute inset-0 bg-cocoa-900/30 backdrop-blur-sm" onClick={onClose} />
+          <div className="absolute inset-0 bg-ink-900/30 backdrop-blur-sm" onClick={onClose} />
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -39,7 +39,7 @@ export function Modal({ open, onClose, children, label, variant = 'center' }: Pr
             className={
               variant === 'drawer'
                 ? 'absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-cream-100 shadow-2xl'
-                : 'absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-[2rem] bg-cream-100 shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-[2rem]'
+                : 'absolute inset-x-0 bottom-0 max-h-[92vh] overflow-y-auto rounded-t-[2rem] bg-cream-100 shadow-2xl sm:inset-auto sm:left-1/2 sm:top-1/2 sm:w-full sm:max-w-lg sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl'
             }
           >
             {children}
@@ -52,7 +52,7 @@ export function Modal({ open, onClose, children, label, variant = 'center' }: Pr
 
 export function CloseButton({ onClick }: { onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-cocoa-700 shadow-soft transition hover:text-raspberry-500">
+    <button type="button" onClick={onClick} aria-label="Close" className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink-700 shadow-soft transition hover:text-accent-500">
       <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round">
         <path d="M5 5l10 10M15 5L5 15" />
       </svg>

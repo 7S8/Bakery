@@ -23,7 +23,7 @@ export function ColorStep({ design, dispatch }: StepProps) {
       {design.tiers > 1 && (
         <Section title="Which tiers?" hint="Colour every tier the same, or mix and match.">
           <Segmented label="Tier to colour" options={targets} value={effective} onChange={setTarget} />
-          <div className="flex items-center gap-2 pt-1 text-xs text-cocoa-500">
+          <div className="flex items-center gap-2 pt-1 text-xs text-ink-500">
             {design.tierColors.slice(0, design.tiers).map((c, i) => (
               <span key={i} className="flex items-center gap-1.5 rounded-full bg-white px-2.5 py-1 shadow-soft">
                 <span className="h-3 w-3 rounded-full border border-black/10" style={{ background: c }} />
@@ -45,7 +45,7 @@ export function ColorStep({ design, dispatch }: StepProps) {
       </Section>
 
       {coated && (
-        <p className="rounded-2xl border border-blush-200 bg-blush-50 px-4 py-3 text-sm text-cocoa-700">
+        <p className="rounded-xl border border-sand-200 bg-sand-50 px-4 py-3 text-sm text-ink-700">
           Your full {design.coating === 'ganache' ? 'ganache' : 'whipped cream'} coating covers the icing colour. You can change it in the{' '}
           <strong className="font-medium">Coating</strong> step.
         </p>

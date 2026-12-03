@@ -19,7 +19,7 @@ describe('designReducer', () => {
   })
   it('undoes changes and resets', () => {
     let s = designReducer(init, { type: 'patch', patch: { tiers: 3 } })
-    s = designReducer(s, { type: 'patch', patch: { shape: 'round' } })
+    s = designReducer(s, { type: 'patch', patch: { shape: 'heart' } })
     s = designReducer(s, { type: 'undo' })
     expect(s.design.shape).toBe(DEFAULT_DESIGN.shape)
     expect(s.design.tiers).toBe(3)
