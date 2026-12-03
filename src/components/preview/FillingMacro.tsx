@@ -15,6 +15,8 @@ interface Props {
   className?: string
   /** Small decorative use in option cards (hidden from screen readers). */
   decorative?: boolean
+  /** Drawn inside another 400×400 SVG. */
+  nested?: boolean
 }
 
 /** How each kind of layer is textured: noise, relief and light. */
@@ -55,7 +57,7 @@ export function macroLayers(flavor: FlavorId): FillingLayer[] {
   return layers.map((l, i) => (i === 0 || i === layers.length - 1 ? { ...l, h: l.h * outer } : l))
 }
 
-export function FillingMacro({ flavor, className, decorative }: Props) {
+export function FillingMacro({ flavor, className, decorative, nested }: Props) {
   const raw = useId()
   const id = (n: string) => `macro${raw.replace(/[^a-zA-Z0-9]/g, '')}-${n}`
   const layers = macroLayers(flavor)
@@ -76,6 +78,7 @@ export function FillingMacro({ flavor, className, decorative }: Props) {
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="xMidYMid slice"
       className={className}
+      {...(nested ? { width: W, height: H } : {})}
       {...(decorative ? { 'aria-hidden': true } : { role: 'img', 'aria-label': 'Close-up of the filling layers' })}
     >
       <defs>

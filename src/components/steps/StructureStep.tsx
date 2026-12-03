@@ -99,7 +99,7 @@ export function StructureStep({ design, dispatch }: StepProps) {
                   selected ? 'border-accent-400 ring-1 ring-accent-400 shadow-lift' : 'border-sand-100 shadow-soft hover:border-sand-300',
                 ].join(' ')}
               >
-                <FillingPhoto flavor={f.id} decorative className="h-16 w-16 shrink-0 rounded-lg" />
+                <FillingPhoto flavor={f.id} decorative radius={36} className="h-16 w-16 shrink-0" />
                 <span className="min-w-0 flex-1">
                   <span className="block text-[15px] font-medium leading-tight">{f.label}</span>
                   <span className="block text-xs text-ink-500">{f.description}</span>

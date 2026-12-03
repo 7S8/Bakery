@@ -78,14 +78,19 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
           ) : (
             <motion.div
               key="inside"
-              className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-4 pb-14 pt-14 lg:flex-row lg:gap-6 lg:px-8"
+              className="absolute inset-0 flex items-stretch justify-center gap-4 px-4 pb-3 pt-14 lg:items-center lg:gap-6 lg:px-8 lg:pb-14"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <FillingPhoto flavor={flavor} className="aspect-square h-full max-h-80 min-h-0 rounded-xl shadow-lift lg:max-h-[26rem]" />
-              <p className="font-display text-xl font-semibold lg:hidden">{filling?.label}</p>
+              <div className="relative aspect-square h-full shrink-0 lg:aspect-auto lg:min-h-0 lg:flex-1 lg:shrink">
+                <FillingPhoto flavor={flavor} className="absolute inset-0 h-full w-full drop-shadow-[0_14px_22px_rgb(31_26_23/0.22)]" />
+              </div>
+              <div className="flex min-w-0 flex-col justify-center lg:hidden">
+                <p className="font-display text-xl font-semibold leading-tight">{filling?.label}</p>
+                <p className="mt-1 line-clamp-3 text-xs text-ink-500">{filling?.description}</p>
+              </div>
               <div className="hidden w-56 shrink-0 lg:block">
                 <p className="font-display text-2xl font-semibold leading-tight">{filling?.label}</p>
                 <ul className="mt-3 space-y-2">
@@ -103,7 +108,7 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
         </AnimatePresence>
       </div>
 
-      <div className="relative z-10 flex items-end justify-between gap-3 p-3 sm:p-4">
+      <div className={`relative z-10 flex items-end justify-between gap-3 p-3 sm:p-4 ${view === 'inside' ? 'max-lg:hidden' : ''}`}>
         <div className="flex min-w-0 flex-wrap gap-1.5">
           <Chip>
             {size.label} · Ø {size.diameterCm} cm

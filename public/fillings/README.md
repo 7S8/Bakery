@@ -1,6 +1,3 @@
-Put one photo per filling here (square, about 800×800 px, JPG):
-
-vanilla-berries.jpg, black-forest.jpg, pistachio-raspberry.jpg, tropical.jpg, snickers.jpg,
-nutella.jpg, banana-caramel.jpg, honey.jpg, napoleon.jpg
-
-A filling with no photo shows a drawn close-up instead.
+Filling photos, one per filling (square JPG). The file name is the filling id:
+vanilla-berries, black-forest, pistachio-raspberry, tropical, snickers, nutella,
+banana-caramel, honey, napoleon. A filling with no photo shows a drawn close-up instead.
