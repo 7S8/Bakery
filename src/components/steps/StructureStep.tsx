@@ -86,33 +86,44 @@ export function StructureStep({ design, dispatch }: StepProps) {
       </Section>
 
       <Section title={t('Filling')} hint={t('Priced per tier. Every tier gets the same filling.')}>
-        <div className="grid gap-2.5 sm:grid-cols-2">
+        <div role="radiogroup" aria-label={t('Filling')} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           {FLAVORS.map((f) => {
             const selected = design.flavor === f.id
             return (
-              <button
+              <motion.button
                 key={f.id}
                 type="button"
                 role="radio"
                 aria-checked={selected}
+                whileTap={{ scale: 0.97 }}
                 onClick={() => dispatch({ type: 'patch', patch: { flavor: f.id } })}
                 className={[
-                  'flex items-center gap-3 rounded-xl border bg-white px-3.5 py-3 text-left transition focus-visible:outline-2 focus-visible:outline-accent-500',
-                  selected ? 'border-accent-400 ring-1 ring-accent-400 shadow-lift' : 'border-sand-100 shadow-soft hover:border-sand-300',
+                  'relative flex flex-col overflow-hidden rounded-xl border bg-white text-left transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500',
+                  selected ? 'border-accent-400 ring-2 ring-accent-400 shadow-lift' : 'border-sand-100 shadow-soft hover:-translate-y-0.5 hover:border-sand-300',
                 ].join(' ')}
               >
-                <FillingPhoto flavor={f.id} decorative radius={36} className="h-16 w-16 shrink-0" />
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-medium leading-tight">{t(f.label)}</span>
-                  <span className="block text-xs text-ink-500">{t(f.description)}</span>
-                  <span className="mt-0.5 block text-[11px] text-ink-300">{t('Contains: {list}', { list: allergens(t, f.allergens) })}</span>
+                <FillingPhoto flavor={f.id} decorative cover radius={0} className="aspect-square w-full" />
+                <span className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
+                  <span className="font-display text-[19px] font-medium leading-tight">{t(f.label)}</span>
+                  <span className="mt-1 line-clamp-2 text-xs leading-snug text-ink-500">{t(f.description)}</span>
+                  <span className="mt-auto pt-2 text-[13px] font-semibold text-accent-500">
+                    {f.price ? t('{price}/tier', { price: formatPrice(f.price, { signed: true }) }) : t('Included')}
+                  </span>
                 </span>
-                <span className="shrink-0 self-start text-xs font-medium text-accent-500">{f.price ? t('{price}/tier', { price: formatPrice(f.price, { signed: true }) }) : ''}</span>
-              </button>
+                {selected && (
+                  <span aria-hidden className="absolute right-2 top-2 flex h-7 w-7 items-center justify-center rounded-full bg-accent-500 text-white shadow-soft">
+                    <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M3.5 8.5l3 3 6-7" />
+                    </svg>
+                  </span>
+                )}
+              </motion.button>
             )
           })}
         </div>
-        <p className="text-xs text-ink-500">{t(ALLERGEN_NOTICE)}</p>
+        <p className="text-[13px] text-ink-500">
+          {t('Contains: {list}', { list: allergens(t, FLAVORS.find((f) => f.id === design.flavor)?.allergens ?? '') })}. {t(ALLERGEN_NOTICE)}
+        </p>
       </Section>
     </div>
   )

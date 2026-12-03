@@ -96,7 +96,7 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
               <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_26_22/0.85),rgb(20_26_22/0.2)_48%,transparent_68%)]" />
               <div className="absolute inset-x-4 bottom-3 text-white sm:inset-x-7 sm:bottom-6">
                 <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e2c58f] max-lg:hidden">{t('Filling')}</span>
-                <p className="font-display text-xl font-semibold leading-tight sm:text-[38px]">{filling && t(filling.label)}</p>
+                <p className="font-display text-xl font-medium leading-tight sm:text-[38px]">{filling && t(filling.label)}</p>
                 <p className="mt-0.5 line-clamp-2 text-xs text-white/85 sm:mt-1 sm:text-sm">{filling && t(filling.description)}</p>
                 <ul className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
                   {layerLegend(flavor).map((l) => (
@@ -129,7 +129,7 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
         </div>
         <div className="hidden shrink-0 rounded-xl bg-white/90 px-4 py-2 text-right shadow-soft backdrop-blur lg:block">
           <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">{t('Total')}</span>
-          <AnimatedPrice value={total} className="font-display text-3xl font-semibold tabular-nums text-accent-600" />
+          <AnimatedPrice value={total} className="font-display text-3xl font-medium tabular-nums text-accent-600" />
         </div>
       </div>
     </div>

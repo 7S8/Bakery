@@ -26,7 +26,7 @@ export function OrderConfirmation({ order, onClose, onNewDesign, onViewOrders }:
           <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">
             {order.status === 'sent' ? t('Order received') : t('Order saved')}
           </p>
-          <h2 className="mt-1 text-center font-display text-4xl font-semibold">{t('Thank you, {name}!', { name: order.customer.name.trim().split(' ')[0] })}</h2>
+          <h2 className="mt-1 text-center font-display text-4xl font-medium">{t('Thank you, {name}!', { name: order.customer.name.trim().split(' ')[0] })}</h2>
           <p className="mx-auto mt-2 max-w-sm text-center text-sm text-ink-500">
             {order.status === 'sent'
               ? t('The studio has your order and will call you to confirm the details and payment.')
@@ -38,7 +38,7 @@ export function OrderConfirmation({ order, onClose, onNewDesign, onViewOrders }:
             <Row label={order.customer.method === 'delivery' ? t('Delivery') : t('Pickup')} value={`${formatDate(order.customer.date, LOCALES[lang])}, ${order.customer.timeSlot}`} />
             {order.customer.method === 'delivery' && <Row label={t('Address')} value={order.customer.address} />}
             <Row label={t('Phone')} value={order.customer.phone} />
-            <Row label={t('Total')} value={<span className="font-display text-xl font-semibold text-accent-600">{formatPrice(order.pricing.total)}</span>} />
+            <Row label={t('Total')} value={<span className="font-display text-xl font-medium text-accent-600">{formatPrice(order.pricing.total)}</span>} />
           </dl>
 
           <div className="mt-6 grid gap-2.5 sm:grid-cols-2">

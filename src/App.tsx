@@ -106,8 +106,8 @@ export default function App() {
               transition={{ duration: 0.22, ease: 'easeOut' }}
               className="pt-6"
             >
-              <h2 className="font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{t(current.title)}</h2>
-              <p className="mb-7 mt-2 text-ink-500">{t(current.subtitle)}</p>
+              <h2 className="font-display text-[40px] font-medium leading-[1.1] sm:text-5xl">{t(current.title)}</h2>
+              <p className="mb-7 mt-3 text-[17px] leading-relaxed text-ink-500">{t(current.subtitle)}</p>
 
               {current.id === 'structure' && <StructureStep {...stepProps} />}
               {current.id === 'colors' && <ColorStep {...stepProps} />}
@@ -164,7 +164,7 @@ export default function App() {
           </button>
           <div className="min-w-0 flex-1 leading-tight">
             <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">{t('Total')}</span>
-            <AnimatedPrice value={pricing.total} className="font-display text-2xl font-semibold tabular-nums text-accent-600" />
+            <AnimatedPrice value={pricing.total} className="font-display text-2xl font-medium tabular-nums text-accent-600" />
           </div>
           {step < LAST ? (
             <button type="button" onClick={() => goTo(step + 1)} className="h-12 rounded-full bg-accent-500 px-6 font-medium text-white shadow-lift transition active:bg-accent-600">

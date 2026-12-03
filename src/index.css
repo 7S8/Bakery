@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", "Times New Roman", serif;
-  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Great Vibes", cursive;
 
   /* Amirhanova Bakery: deep forest green, warm cream and brass. */
@@ -35,6 +35,11 @@ html {
 body {
   @apply bg-cream-100 font-sans text-ink-900 antialiased;
   font-weight: 400;
+}
+
+/* Headings, names and prices are set in italic. */
+.font-display {
+  font-style: italic;
 }
 
 ::selection {

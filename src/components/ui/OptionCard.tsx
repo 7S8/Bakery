@@ -41,7 +41,7 @@ export function OptionCard({ selected, onClick, label, description, price, price
       )}
       <div className={compact ? 'px-3 py-2.5' : 'px-3.5 py-3'}>
         <div className="flex items-start justify-between gap-2">
-          <span className="text-[15px] font-medium leading-tight text-ink-900">{label}</span>
+          <span className="text-base font-medium leading-tight text-ink-900">{label}</span>
           {(price !== undefined || priceNote) && (
             <span className={['shrink-0 text-xs font-medium tabular-nums', price ? 'text-accent-500' : 'text-ink-500'].join(' ')}>
               {price ? formatPrice(price, { signed: true }) : priceNote ?? t('Included')}
@@ -49,7 +49,7 @@ export function OptionCard({ selected, onClick, label, description, price, price
             </span>
           )}
         </div>
-        {description && <p className="mt-0.5 text-xs leading-snug text-ink-500">{description}</p>}
+        {description && <p className="mt-1 text-[13px] leading-snug text-ink-500">{description}</p>}
       </div>
       <span
         aria-hidden

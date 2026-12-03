@@ -23,7 +23,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
     <Modal open={open} onClose={onClose} label={t('My orders')} variant="drawer">
       <div className="flex items-center justify-between border-b border-sand-100 px-5 py-4">
         <div>
-          <h2 className="font-display text-3xl font-semibold">{t('My orders')}</h2>
+          <h2 className="font-display text-3xl font-medium">{t('My orders')}</h2>
           {isDemoMode && <p className="text-xs text-ink-500">{t('Saved in this browser only (demo mode)')}</p>}
         </div>
         <CloseButton onClick={onClose} />
@@ -50,7 +50,7 @@ export function OrdersDrawer({ open, orders, onClose, onEditCopy, onDelete }: Pr
                   </p>
                   <p className="text-sm text-ink-500">{o.customer.timeSlot}</p>
                 </div>
-                <span className="font-display text-xl font-semibold text-accent-600">{formatPrice(o.pricing.total)}</span>
+                <span className="font-display text-xl font-medium text-accent-600">{formatPrice(o.pricing.total)}</span>
               </button>
               {isOpen && (
                 <div className="space-y-4 border-t border-sand-100 p-4">
