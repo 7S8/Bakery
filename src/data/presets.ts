@@ -77,7 +77,7 @@ export const PRESETS: Preset[] = [
       shape: 'round',
       tiers: 3,
       size: 'large',
-      flavor: 'napoleon',
+      flavor: 'vanilla-berries',
       tierColors: ['#E8D9C2', '#F4EEE3', '#E8D9C2'],
       frosting: 'palette',
       pipingColor: '#F6EFE2',

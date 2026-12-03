@@ -9,8 +9,6 @@ export type FlavorId =
   | 'snickers'
   | 'nutella'
   | 'banana-caramel'
-  | 'honey'
-  | 'napoleon'
 export type FrostingStyleId = 'smooth' | 'combed' | 'palette' | 'ruffles' | 'semi-naked'
 export type BorderStyleId = 'none' | 'shell' | 'beads' | 'ruffle' | 'rosettes' | 'lambeth'
 export type CoatingTypeId = 'none' | 'drip' | 'ganache' | 'cream'
