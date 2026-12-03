@@ -19,7 +19,7 @@ export function mix(a: string, b: string, t: number): string {
 }
 
 export const lighten = (hex: string, t: number) => mix(hex, '#ffffff', t)
-export const darken = (hex: string, t: number) => mix(hex, '#3a1d22', t)
+export const darken = (hex: string, t: number) => mix(hex, '#2a211c', t)
 
 /** Relative luminance (0 dark – 1 light). */
 export function luminance(hex: string): number {

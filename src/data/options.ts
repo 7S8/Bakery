@@ -112,16 +112,16 @@ export const ALLERGEN_NOTICE =
 /* ------------------------------------------------------------------ */
 
 export const CAKE_COLORS: Swatch[] = [
-  { id: 'blush', label: 'Blush pink', hex: '#F6C9D2' },
-  { id: 'rose', label: 'Rose', hex: '#EFA3B6' },
-  { id: 'white', label: 'Snow white', hex: '#FFFDFB' },
-  { id: 'cream', label: 'Vanilla cream', hex: '#F6E7CF' },
-  { id: 'blue', label: 'Baby blue', hex: '#C9DDF0' },
-  { id: 'lavender', label: 'Lavender', hex: '#D9CBEB' },
-  { id: 'mint', label: 'Pistachio mint', hex: '#CDE7D8' },
-  { id: 'butter', label: 'Butter yellow', hex: '#F7E3A1' },
-  { id: 'chocolate', label: 'Chocolate', hex: '#6B3E2E' },
-  { id: 'raspberry', label: 'Raspberry', hex: '#C7446C' },
+  { id: 'ivory', label: 'Ivory', hex: '#F4EEE3' },
+  { id: 'white', label: 'Pure white', hex: '#FCFBF8' },
+  { id: 'champagne', label: 'Champagne', hex: '#E8D9C2' },
+  { id: 'blush', label: 'Dusty blush', hex: '#E9CEC6' },
+  { id: 'rose', label: 'Antique rose', hex: '#D4ABA3' },
+  { id: 'sage', label: 'Sage', hex: '#C7D0BB' },
+  { id: 'blue', label: 'Powder blue', hex: '#C5D2DB' },
+  { id: 'lavender', label: 'Lavender grey', hex: '#D2CBD8' },
+  { id: 'mocha', label: 'Mocha', hex: '#A88466' },
+  { id: 'chocolate', label: 'Dark chocolate', hex: '#4E3226' },
 ]
 
 /** Surcharge for a colour that is not one of the standard swatches. */
@@ -152,13 +152,12 @@ export const BORDER_STYLES: Option<BorderStyleId>[] = [
 
 export const PIPING_COLORS: Swatch[] = [
   { id: 'white', label: 'White', hex: '#FFFFFF' },
-  { id: 'cream', label: 'Cream', hex: '#FBF0DC' },
-  { id: 'blush', label: 'Blush', hex: '#F7C6D0' },
-  { id: 'raspberry', label: 'Raspberry', hex: '#D24C76' },
-  { id: 'lavender', label: 'Lavender', hex: '#CDB9E6' },
-  { id: 'blue', label: 'Baby blue', hex: '#BCD5EE' },
-  { id: 'sage', label: 'Sage', hex: '#B9CDB0' },
-  { id: 'chocolate', label: 'Chocolate', hex: '#5A3325' },
+  { id: 'ivory', label: 'Ivory', hex: '#F6EFE2' },
+  { id: 'champagne', label: 'Champagne', hex: '#E3D2B8' },
+  { id: 'blush', label: 'Dusty blush', hex: '#E7C9C1' },
+  { id: 'sage', label: 'Sage', hex: '#B9C6AE' },
+  { id: 'mocha', label: 'Mocha', hex: '#9C7A5E' },
+  { id: 'chocolate', label: 'Chocolate', hex: '#4A2F24' },
 ]
 
 /* ------------------------------------------------------------------ */
@@ -222,44 +221,44 @@ export const DECORATIONS: DecorationOption[] = [
 
 export const DECORATION_COLORS: Record<DecorationColorKey, Swatch[]> = {
   ribbon: [
-    { id: 'pink', label: 'Satin pink', hex: '#E9A3B4' },
-    { id: 'raspberry', label: 'Raspberry', hex: '#B8325A' },
-    { id: 'ivory', label: 'Ivory', hex: '#F5EBDD' },
-    { id: 'sky', label: 'Sky', hex: '#A9C8E8' },
-    { id: 'lilac', label: 'Lilac', hex: '#C4AEE0' },
-    { id: 'sage', label: 'Sage', hex: '#A9C1A0' },
-    { id: 'gold', label: 'Gold', hex: '#D4AF6A' },
+    { id: 'ivory', label: 'Ivory silk', hex: '#F2E9DB' },
+    { id: 'champagne', label: 'Champagne', hex: '#D9C3A0' },
+    { id: 'blush', label: 'Dusty blush', hex: '#DDB5AC' },
+    { id: 'sage', label: 'Sage', hex: '#A9B79B' },
+    { id: 'navy', label: 'Midnight', hex: '#2E3442' },
+    { id: 'black', label: 'Black velvet', hex: '#1F1B19' },
+    { id: 'burgundy', label: 'Burgundy', hex: '#6E2331' },
   ],
   flowers: [
-    { id: 'blush', label: 'Blush', hex: '#F4B9C6' },
-    { id: 'ivory', label: 'Ivory', hex: '#FBF3E6' },
-    { id: 'red', label: 'Red rose', hex: '#C2284A' },
-    { id: 'lavender', label: 'Lavender', hex: '#BBA3DD' },
-    { id: 'peach', label: 'Peach', hex: '#F6C3A1' },
+    { id: 'ivory', label: 'Ivory', hex: '#F7F0E3' },
+    { id: 'blush', label: 'Garden blush', hex: '#E9C2BA' },
+    { id: 'burgundy', label: 'Burgundy', hex: '#7A2333' },
+    { id: 'peach', label: 'Apricot', hex: '#EBC3A2' },
+    { id: 'lavender', label: 'Dusty lilac', hex: '#C3B6CF' },
   ],
   pearls: [
     { id: 'white', label: 'Pearl white', hex: '#F7F4EE' },
     { id: 'gold', label: 'Gold', hex: '#D9B56C' },
-    { id: 'pink', label: 'Pink', hex: '#F2C2CF' },
+    { id: 'champagne', label: 'Champagne', hex: '#E4D3B5' },
     { id: 'silver', label: 'Silver', hex: '#D6D8DD' },
   ],
   sprinkles: [
-    { id: 'rainbow', label: 'Rainbow', hex: '#F28AA0' },
-    { id: 'blush-gold', label: 'Blush & gold', hex: '#E7C27D' },
-    { id: 'pastel', label: 'Pastel', hex: '#BFD8F2' },
+    { id: 'blush-gold', label: 'Gold & ivory', hex: '#D9B56C' },
+    { id: 'pastel', label: 'Soft pastel', hex: '#D9CFE0' },
+    { id: 'rainbow', label: 'Party colours', hex: '#E07A8E' },
   ],
   butterflies: [
     { id: 'gold', label: 'Gold', hex: '#D4AF6A' },
-    { id: 'pink', label: 'Pink', hex: '#F0A8BC' },
     { id: 'white', label: 'White', hex: '#FFFFFF' },
-    { id: 'blue', label: 'Blue', hex: '#A9C8E8' },
+    { id: 'blush', label: 'Dusty blush', hex: '#DDB5AC' },
+    { id: 'black', label: 'Black', hex: '#2A2522' },
   ],
 }
 
 export const SPRINKLE_PALETTES: Record<string, string[]> = {
   rainbow: ['#F28AA0', '#F7D36B', '#8ACB9E', '#7FB2E5', '#B99BE0', '#FFFFFF'],
-  'blush-gold': ['#F4B9C6', '#E7C27D', '#FFFFFF', '#D97A93'],
-  pastel: ['#BFD8F2', '#F6CBD6', '#D8CCF0', '#CDEBD9', '#FBE7B0'],
+  'blush-gold': ['#D9B56C', '#F3EBDD', '#C9A35A', '#FFFFFF'],
+  pastel: ['#D9CFE0', '#E9CEC6', '#C7D3DC', '#CDD6C3', '#F1E6CC'],
 }
 
 /* ------------------------------------------------------------------ */
@@ -270,12 +269,12 @@ export const INSCRIPTION_PRICE = 6
 export const INSCRIPTION_MAX_LENGTH = 28
 
 export const INSCRIPTION_COLORS: Swatch[] = [
-  { id: 'raspberry', label: 'Raspberry', hex: '#B8325A' },
-  { id: 'chocolate', label: 'Chocolate', hex: '#4A2A20' },
+  { id: 'chocolate', label: 'Chocolate', hex: '#3E2820' },
+  { id: 'gold', label: 'Gold', hex: '#B8954F' },
   { id: 'white', label: 'White', hex: '#FFFFFF' },
-  { id: 'gold', label: 'Gold', hex: '#C9A24E' },
-  { id: 'pink', label: 'Pink', hex: '#E58BA3' },
-  { id: 'blue', label: 'Blue', hex: '#6E93C4' },
+  { id: 'black', label: 'Black', hex: '#1F1B19' },
+  { id: 'burgundy', label: 'Burgundy', hex: '#7A2333' },
+  { id: 'rose', label: 'Antique rose', hex: '#B77F78' },
 ]
 
 export const INSCRIPTION_FONTS: { id: InscriptionFont; label: string; family: string }[] = [

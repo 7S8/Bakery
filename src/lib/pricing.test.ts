@@ -54,8 +54,8 @@ describe('calculatePrice', () => {
 
   it('charges custom colours once per distinct colour on visible tiers', () => {
     expect(total({ tierColors: ['#123456', '#123456', '#abcdef'], tiers: 2 }) - total({ tiers: 2 })).toBe(5)
-    expect(total({ tierColors: ['#123456', '#abcdef', '#F6C9D2'], tiers: 2 }) - total({ tiers: 2 })).toBe(10)
-    expect(total({ tierColors: ['#f6c9d2', '#F6C9D2', '#F6C9D2'] })).toBe(68)
+    expect(total({ tierColors: ['#123456', '#abcdef', '#F4EEE3'], tiers: 2 }) - total({ tiers: 2 })).toBe(10)
+    expect(total({ tierColors: ['#f4eee3', '#F4EEE3', '#F4EEE3'] })).toBe(68)
   })
 
   it('prices decorations, inscription, candles and extras', () => {

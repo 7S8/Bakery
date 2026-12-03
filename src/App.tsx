@@ -90,7 +90,7 @@ export default function App() {
 
         <div className="step-content px-4 pt-4 sm:px-6 lg:px-0 lg:pt-0">
           <div className="hidden lg:block">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-raspberry-500">Design your dream cake</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-accent-500">Design your dream cake</p>
           </div>
           <div className="lg:mt-4">
             <Stepper step={step} onStep={goTo} />
@@ -106,7 +106,7 @@ export default function App() {
               className="pt-6"
             >
               <h2 className="font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{current.title}</h2>
-              <p className="mb-7 mt-2 text-cocoa-500">{current.subtitle}</p>
+              <p className="mb-7 mt-2 text-ink-500">{current.subtitle}</p>
 
               {current.id === 'structure' && <StructureStep {...stepProps} />}
               {current.id === 'colors' && <ColorStep {...stepProps} />}
@@ -130,17 +130,17 @@ export default function App() {
           </AnimatePresence>
 
           {/* Desktop navigation */}
-          <div className="mt-10 hidden items-center justify-between border-t border-blush-100 pt-6 lg:flex">
+          <div className="mt-10 hidden items-center justify-between border-t border-sand-100 pt-6 lg:flex">
             <button
               type="button"
               onClick={() => goTo(step - 1)}
               disabled={step === 0}
-              className="rounded-full px-5 py-3 font-medium text-cocoa-700 transition hover:bg-white disabled:invisible"
+              className="rounded-full px-5 py-3 font-medium text-ink-700 transition hover:bg-white disabled:invisible"
             >
               ← {step > 0 ? STEPS[step - 1].short : ''}
             </button>
             {step < LAST && (
-              <button type="button" onClick={() => goTo(step + 1)} className="rounded-full bg-raspberry-500 px-7 py-3.5 font-medium text-white shadow-lift transition hover:bg-raspberry-600">
+              <button type="button" onClick={() => goTo(step + 1)} className="rounded-full bg-accent-500 px-7 py-3.5 font-medium text-white shadow-lift transition hover:bg-accent-600">
                 Next: {STEPS[step + 1].short} →
               </button>
             )}
@@ -149,25 +149,25 @@ export default function App() {
       </main>
 
       {/* Mobile bottom bar */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-blush-100 bg-white/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-sand-100 bg-white/90 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-md lg:hidden">
         <div className="mx-auto flex max-w-xl items-center gap-3">
           <button
             type="button"
             onClick={() => goTo(step - 1)}
             disabled={step === 0}
             aria-label="Previous step"
-            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-blush-200 text-cocoa-700 transition disabled:opacity-30"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-sand-200 text-ink-700 transition disabled:opacity-30"
           >
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
               <path d="M12.5 4.5L7 10l5.5 5.5" />
             </svg>
           </button>
           <div className="min-w-0 flex-1 leading-tight">
-            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-cocoa-500">Total</span>
-            <AnimatedPrice value={pricing.total} className="font-display text-2xl font-semibold tabular-nums text-raspberry-600" />
+            <span className="block text-[10px] font-semibold uppercase tracking-[0.2em] text-ink-500">Total</span>
+            <AnimatedPrice value={pricing.total} className="font-display text-2xl font-semibold tabular-nums text-accent-600" />
           </div>
           {step < LAST ? (
-            <button type="button" onClick={() => goTo(step + 1)} className="h-12 rounded-full bg-raspberry-500 px-6 font-medium text-white shadow-lift transition active:bg-raspberry-600">
+            <button type="button" onClick={() => goTo(step + 1)} className="h-12 rounded-full bg-accent-500 px-6 font-medium text-white shadow-lift transition active:bg-accent-600">
               Next
             </button>
           ) : (
@@ -175,7 +175,7 @@ export default function App() {
               type="submit"
               form={ORDER_FORM_ID}
               disabled={submitting}
-              className="flex h-12 items-center gap-2 rounded-full bg-raspberry-500 px-6 font-medium text-white shadow-lift transition active:bg-raspberry-600 disabled:opacity-70"
+              className="flex h-12 items-center gap-2 rounded-full bg-accent-500 px-6 font-medium text-white shadow-lift transition active:bg-accent-600 disabled:opacity-70"
             >
               {submitting && <Spinner />}
               {submitting ? 'Placing…' : 'Place order'}
@@ -191,7 +191,7 @@ export default function App() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 16 }}
-            className="fixed inset-x-0 bottom-24 z-40 mx-auto flex w-max max-w-[92vw] items-center gap-3 rounded-full bg-cocoa-900 py-2 pl-5 pr-2 text-sm text-white shadow-2xl lg:bottom-8"
+            className="fixed inset-x-0 bottom-24 z-40 mx-auto flex w-max max-w-[92vw] items-center gap-3 rounded-full bg-ink-900 py-2 pl-5 pr-2 text-sm text-white shadow-2xl lg:bottom-8"
           >
             {toast}
             {canUndo && (

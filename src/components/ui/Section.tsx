@@ -5,8 +5,8 @@ export function Section({ title, hint, children, action }: { title: string; hint
     <section className="space-y-3">
       <div className="flex items-end justify-between gap-3">
         <div>
-          <h3 className="font-display text-xl font-semibold text-cocoa-900">{title}</h3>
-          {hint && <p className="text-sm text-cocoa-500">{hint}</p>}
+          <h3 className="font-display text-xl font-semibold text-ink-900">{title}</h3>
+          {hint && <p className="text-sm text-ink-500">{hint}</p>}
         </div>
         {action}
       </div>

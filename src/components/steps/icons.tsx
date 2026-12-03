@@ -100,8 +100,8 @@ export function CandleIcon({ type }: { type: CandleType }) {
   if (type === 'none') {
     return (
       <svg viewBox="0 0 40 40" className="h-12 w-12" aria-hidden>
-        <circle cx="20" cy="20" r="12" fill="none" stroke="#bfa6ab" strokeWidth="1.5" />
-        <path d="M12 28 L28 12" stroke="#bfa6ab" strokeWidth="1.5" />
+        <circle cx="20" cy="20" r="12" fill="none" stroke="#b2a89e" strokeWidth="1.5" />
+        <path d="M12 28 L28 12" stroke="#b2a89e" strokeWidth="1.5" />
       </svg>
     )
   }
@@ -130,7 +130,7 @@ export function ExtraIcon({ id }: { id: ExtraId }) {
   if (id === 'shimmer')
     return (
       <PartIcon viewBox="-20 -20 40 40" className="h-14 w-14">
-        <circle r={16} fill="#f6cdd5" opacity={0.5} />
+        <circle r={16} fill="#e2d8ca" opacity={0.5} />
         <Sparkle x={-6} y={-5} k={1.6} />
         <Sparkle x={7} y={2} k={1.1} />
         <Sparkle x={-2} y={8} k={0.8} />
@@ -140,17 +140,17 @@ export function ExtraIcon({ id }: { id: ExtraId }) {
   if (id === 'gift-box')
     return (
       <svg viewBox="0 0 48 48" className="h-14 w-14" aria-hidden>
-        <rect x="9" y="18" width="30" height="22" rx="2" fill="#FFF8F3" stroke="#e8939f" />
-        <rect x="7" y="13" width="34" height="7" rx="2" fill="#fbe4e8" stroke="#e8939f" />
-        <rect x="22" y="13" width="4" height="27" fill="#b8325a" />
-        <path d="M24 13 C 18 4 12 8 16 12 C 18 13 22 13 24 13 C 26 13 30 13 32 12 C 36 8 30 4 24 13 Z" fill="#cf4f75" />
+        <rect x="9" y="18" width="30" height="22" rx="2" fill="#FFF8F3" stroke="#b3a28c" />
+        <rect x="7" y="13" width="34" height="7" rx="2" fill="#efe7db" stroke="#b3a28c" />
+        <rect x="22" y="13" width="4" height="27" fill="#a8895f" />
+        <path d="M24 13 C 18 4 12 8 16 12 C 18 13 22 13 24 13 C 26 13 30 13 32 12 C 36 8 30 4 24 13 Z" fill="#a8895f" />
       </svg>
     )
   return (
     <svg viewBox="0 0 48 48" className="h-14 w-14" aria-hidden>
-      <rect x="8" y="12" width="32" height="24" rx="2.5" fill="#fff" stroke="#e8939f" />
-      <path d="M8.5 13 L24 26 L39.5 13" fill="none" stroke="#e8939f" />
-      <path d="M24 31 c -6 -4 -6 -9 -2.5 -9.5 c 1.3 -0.2 2 0.6 2.5 1.5 c 0.5 -0.9 1.2 -1.7 2.5 -1.5 c 3.5 0.5 3.5 5.5 -2.5 9.5 z" fill="#cf4f75" />
+      <rect x="8" y="12" width="32" height="24" rx="2.5" fill="#fff" stroke="#b3a28c" />
+      <path d="M8.5 13 L24 26 L39.5 13" fill="none" stroke="#b3a28c" />
+      <path d="M24 31 c -6 -4 -6 -9 -2.5 -9.5 c 1.3 -0.2 2 0.6 2.5 1.5 c 0.5 -0.9 1.2 -1.7 2.5 -1.5 c 3.5 0.5 3.5 5.5 -2.5 9.5 z" fill="#a8895f" />
     </svg>
   )
 }

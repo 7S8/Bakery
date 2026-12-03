@@ -6,7 +6,7 @@ import type { CustomerDetails } from '../../types'
 import { Segmented } from '../ui/Segmented'
 
 const field =
-  'w-full rounded-2xl border bg-white px-4 py-3 text-base text-cocoa-900 outline-none transition placeholder:text-cocoa-300 focus:border-raspberry-400 focus:ring-2 focus:ring-blush-200'
+  'w-full rounded-xl border bg-white px-4 py-3 text-base text-ink-900 outline-none transition placeholder:text-ink-300 focus:border-accent-400 focus:ring-2 focus:ring-sand-200'
 
 interface Props {
   value: CustomerDetails
@@ -18,7 +18,7 @@ interface Props {
 
 export function CustomerForm({ value, onChange, errors, showErrors, onBlur }: Props) {
   const err = (k: keyof CustomerDetails) => (showErrors(k) ? errors[k] : undefined)
-  const cls = (k: keyof CustomerDetails) => `${field} ${err(k) ? 'border-raspberry-400 bg-blush-50' : 'border-blush-200'}`
+  const cls = (k: keyof CustomerDetails) => `${field} ${err(k) ? 'border-accent-400 bg-sand-50' : 'border-sand-200'}`
   const props = (k: keyof CustomerDetails) => ({
     id: `f-${k}`,
     value: value[k] as string,
@@ -43,7 +43,7 @@ export function CustomerForm({ value, onChange, errors, showErrors, onBlur }: Pr
       </Field>
 
       <div>
-        <span className="mb-1.5 block text-sm font-medium text-cocoa-700">How would you like to receive it?</span>
+        <span className="mb-1.5 block text-sm font-medium text-ink-700">How would you like to receive it?</span>
         <Segmented
           label="Pickup or delivery"
           options={[
@@ -93,13 +93,13 @@ export function CustomerForm({ value, onChange, errors, showErrors, onBlur }: Pr
 function Field({ label, k, error, optional, children }: { label: string; k: string; error?: string; optional?: boolean; children: ReactNode }) {
   return (
     <div>
-      <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-medium text-cocoa-700">
+      <label htmlFor={`f-${k}`} className="mb-1.5 block text-sm font-medium text-ink-700">
         {label}
-        {optional && <span className="ml-1 font-normal text-cocoa-300">(optional)</span>}
+        {optional && <span className="ml-1 font-normal text-ink-300">(optional)</span>}
       </label>
       {children}
       {error && (
-        <p id={`e-${k}`} role="alert" className="mt-1.5 text-sm text-raspberry-600">
+        <p id={`e-${k}`} role="alert" className="mt-1.5 text-sm text-accent-600">
           {error}
         </p>
       )}

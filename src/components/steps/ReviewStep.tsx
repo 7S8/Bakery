@@ -56,7 +56,7 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
           />
 
           {isDemoMode && (
-            <p className="mt-5 flex gap-2.5 rounded-2xl bg-cream-200 px-4 py-3 text-sm text-cocoa-700">
+            <p className="mt-5 flex gap-2.5 rounded-xl bg-cream-200 px-4 py-3 text-sm text-ink-700">
               <span aria-hidden>ⓘ</span>
               <span>
                 <strong className="font-medium">Demo mode.</strong> No bakery is connected yet, so your order is saved on this device only and nobody is
@@ -65,7 +65,7 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
             </p>
           )}
           {submitError && (
-            <p role="alert" className="mt-4 rounded-2xl border border-raspberry-400 bg-blush-50 px-4 py-3 text-sm text-raspberry-700">
+            <p role="alert" className="mt-4 rounded-xl border border-accent-400 bg-sand-50 px-4 py-3 text-sm text-accent-700">
               {submitError}
             </p>
           )}
@@ -73,7 +73,7 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
           <button
             type="submit"
             disabled={submitting}
-            className="mt-5 hidden w-full items-center justify-center gap-2 rounded-full bg-raspberry-500 px-6 py-4 text-base font-medium text-white shadow-lift transition hover:bg-raspberry-600 disabled:opacity-70 lg:flex"
+            className="mt-5 hidden w-full items-center justify-center gap-2 rounded-full bg-accent-500 px-6 py-4 text-base font-medium text-white shadow-lift transition hover:bg-accent-600 disabled:opacity-70 lg:flex"
           >
             {submitting ? <Spinner /> : null}
             {submitting ? 'Placing your order…' : 'Place order'}
@@ -86,9 +86,9 @@ export function ReviewStep({ design, customer, onCustomerChange, pricing, onSubm
 
 function Card({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
   return (
-    <section className="rounded-3xl border border-blush-100 bg-white p-5 shadow-soft sm:p-6">
+    <section className="rounded-xl border border-sand-100 bg-white p-5 shadow-soft sm:p-6">
       <h3 className="font-display text-2xl font-semibold">{title}</h3>
-      {hint && <p className="mt-0.5 text-sm text-cocoa-500">{hint}</p>}
+      {hint && <p className="mt-0.5 text-sm text-ink-500">{hint}</p>}
       <div className="mt-4">{children}</div>
     </section>
   )

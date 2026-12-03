@@ -5,25 +5,27 @@
   --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Great Vibes", cursive;
 
-  --color-cream-50: #fffcf9;
-  --color-cream-100: #fff8f3;
-  --color-cream-200: #fbefe6;
-  --color-blush-50: #fdf3f5;
-  --color-blush-100: #fbe4e8;
-  --color-blush-200: #f6cdd5;
-  --color-blush-300: #f2b8c6;
-  --color-blush-400: #e8939f;
-  --color-raspberry-400: #cf4f75;
-  --color-raspberry-500: #b8325a;
-  --color-raspberry-600: #9c2549;
-  --color-raspberry-700: #7e1c3b;
-  --color-cocoa-900: #3d2329;
-  --color-cocoa-700: #5e3d45;
-  --color-cocoa-500: #8a6b72;
-  --color-cocoa-300: #bfa6ab;
+  /* Quiet-luxury palette: ivory, warm sand, near-black ink and a champagne accent. */
+  --color-cream-50: #fffefc;
+  --color-cream-100: #faf7f2;
+  --color-cream-200: #f1ebe2;
+  --color-sand-50: #f7f3ed;
+  --color-sand-100: #eee7dd;
+  --color-sand-200: #e2d8ca;
+  --color-sand-300: #cdbfac;
+  --color-sand-400: #b3a28c;
+  /* accent-400 is champagne (selection rings, highlights); 500+ are deep espresso for buttons and prices */
+  --color-accent-400: #a8895f;
+  --color-accent-500: #2b2420;
+  --color-accent-600: #1c1714;
+  --color-accent-700: #0f0c0a;
+  --color-ink-900: #1f1a17;
+  --color-ink-700: #4a423c;
+  --color-ink-500: #7b7169;
+  --color-ink-300: #b2a89e;
 
-  --shadow-soft: 0 1px 2px rgb(94 61 69 / 0.04), 0 8px 24px -6px rgb(94 61 69 / 0.1);
-  --shadow-lift: 0 2px 4px rgb(94 61 69 / 0.05), 0 18px 40px -12px rgb(184 50 90 / 0.22);
+  --shadow-soft: 0 1px 2px rgb(31 26 23 / 0.04), 0 8px 24px -8px rgb(31 26 23 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(31 26 23 / 0.05), 0 18px 40px -14px rgb(31 26 23 / 0.28);
 }
 
 html {
@@ -31,12 +33,12 @@ html {
 }
 
 body {
-  @apply bg-cream-100 font-sans text-cocoa-900 antialiased;
+  @apply bg-cream-100 font-sans text-ink-900 antialiased;
   font-weight: 400;
 }
 
 ::selection {
-  background: var(--color-blush-200);
+  background: var(--color-sand-200);
 }
 
 .scrollbar-none {
