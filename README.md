@@ -40,6 +40,12 @@ Option cards show thumbnails of **the customer's own cake** with that option app
 
 All prices live in **`src/data/options.ts`**: base price per size, shape surcharge, additional tiers (scaled by size), per-tier frosting, borders and coatings, decorations (flat or per tier), custom colour matching, inscription, candles (per candle / per digit), extras and delivery. `src/lib/pricing.ts` turns a design into grouped line items and a total. It is a pure function covered by unit tests.
 
+## Publishing
+
+`.github/workflows/deploy.yml` runs on every push to `main`: it runs the tests, builds the site and publishes `dist/` to the **`gh-pages`** branch. Never edit that branch by hand, because each deploy replaces it.
+
+One-time setup: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, then **Branch: `gh-pages`**, folder **`/ (root)`**, and **Save**. The site is served at `https://<user>.github.io/<repo>/`.
+
 ## Orders: mock backend (important)
 
 **No bakery is connected.** By default `src/lib/orderService.ts` runs in **demo mode**: a submitted order is validated, given an order number and saved only in the browser's `localStorage` (`ypc.orders.v1`). Nobody is notified and no payment is taken. The UI says so on the form, in the confirmation and in "My orders".
