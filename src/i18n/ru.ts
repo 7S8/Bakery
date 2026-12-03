@@ -412,4 +412,20 @@ export const RU: Record<string, string> = {
   'Gold & ivory': 'Золото и айвори',
   'Soft pastel': 'Пастель',
   'Party colours': 'Яркие цвета',
+
+  // Ready-made cakes
+  'Design a cake': 'Конструктор',
+  'Our cakes': 'Готовые торты',
+  Sections: 'Разделы',
+  'Ready to order': 'Можно заказать сразу',
+  'Cakes we bake every day. Choose one, pick the filling and tell us when you need it.':
+    'Торты, которые мы печём каждый день. Выберите торт, начинку и дату — остальное сделаем мы.',
+  'Order {name}': 'Заказать «{name}»',
+  Order: 'Заказать',
+  'Navy Pearl': 'Синий жемчуг',
+  'Vanilla buttercream, navy piped swirls, sugar pearls and a hand-piped “Happy Birthday”.':
+    'Ванильный крем, тёмно-синие кремовые завитки, сахарный жемчуг и надпись «Happy Birthday» от руки.',
+  'Pink Garden': 'Розовый сад',
+  'Vanilla buttercream with hand-piped flowers, pearls and a pink “Happy Birthday”.':
+    'Ванильный крем, цветы ручной работы, жемчуг и розовая надпись «Happy Birthday».',
 }

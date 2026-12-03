@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import { READY_CAKES } from '../data/cakes'
 import { FILLING_LAYERS } from '../data/fillings'
 import * as options from '../data/options'
 import { PRESETS } from '../data/presets'
@@ -32,6 +33,7 @@ describe('Russian texts', () => {
     add(Object.values(options))
     add(Object.values(FILLING_LAYERS))
     PRESETS.forEach((p) => texts.add(p.name))
+    READY_CAKES.forEach((c) => [c.name, c.description].forEach((x) => texts.add(x)))
     STEPS.forEach((s) => [s.short, s.title, s.subtitle].forEach((x) => texts.add(x)))
     Object.values(GROUP_LABELS).forEach((x) => texts.add(x))
     texts.add(options.ALLERGEN_NOTICE)

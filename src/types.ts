@@ -101,4 +101,6 @@ export interface OrderRecord {
   customer: CustomerDetails
   pricing: PriceBreakdown
   status: 'saved-locally' | 'sent'
+  /** Set when a ready-made cake from the catalogue was ordered. */
+  cake?: { id: string; name: string; photo: string }
 }

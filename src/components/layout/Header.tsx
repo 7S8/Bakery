@@ -16,14 +16,44 @@ export function Logo({ className = 'h-12 w-auto' }: { className?: string }) {
   )
 }
 
-export function Header({ ordersCount, onOpenOrders }: { ordersCount: number; onOpenOrders: () => void }) {
+export type Tab = 'design' | 'cakes'
+
+/** Switches between the cake designer and the ready-made cakes. */
+export function Tabs({ tab, onTab, className = '' }: { tab: Tab; onTab: (t: Tab) => void; className?: string }) {
+  const { t } = useLang()
+  const items: { id: Tab; label: string }[] = [
+    { id: 'design', label: t('Design a cake') },
+    { id: 'cakes', label: t('Our cakes') },
+  ]
+  return (
+    <nav aria-label={t('Sections')} className={`flex rounded-full border border-sand-200 bg-white p-1 shadow-soft ${className}`}>
+      {items.map((i) => (
+        <button
+          key={i.id}
+          type="button"
+          aria-current={tab === i.id ? 'page' : undefined}
+          onClick={() => onTab(i.id)}
+          className={[
+            'flex-1 whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium transition',
+            tab === i.id ? 'bg-accent-500 text-white shadow-lift' : 'text-ink-700 hover:text-accent-500',
+          ].join(' ')}
+        >
+          {i.label}
+        </button>
+      ))}
+    </nav>
+  )
+}
+
+export function Header({ ordersCount, onOpenOrders, tab, onTab }: { ordersCount: number; onOpenOrders: () => void; tab: Tab; onTab: (t: Tab) => void }) {
   const { lang, setLang, t } = useLang()
   return (
     <header className="sticky top-0 z-30 border-b border-accent-400/40 bg-cream-100/90 backdrop-blur-md">
       <div className="mx-auto flex h-[70px] max-w-7xl items-center justify-between px-4 sm:px-6">
-        <a href="/" className="flex items-center text-accent-600" aria-label={t('Amirhanova Bakery — home')}>
+        <a href={import.meta.env.BASE_URL} className="flex items-center text-accent-600" aria-label={t('Amirhanova Bakery — home')}>
           <Logo className="h-[46px] w-auto sm:h-[58px]" />
         </a>
+        <Tabs tab={tab} onTab={onTab} className="hidden lg:flex" />
         <div className="flex items-center gap-2 sm:gap-3">
         <div role="radiogroup" aria-label={t('Language')} className="flex rounded-full border border-sand-200 bg-white p-0.5 text-xs font-semibold shadow-soft">
           {(['en', 'ru'] as const).map((l) => (
