@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Great Vibes", cursive;
+
+  --color-cream-50: #fffcf9;
+  --color-cream-100: #fff8f3;
+  --color-cream-200: #fbefe6;
+  --color-blush-50: #fdf3f5;
+  --color-blush-100: #fbe4e8;
+  --color-blush-200: #f6cdd5;
+  --color-blush-300: #f2b8c6;
+  --color-blush-400: #e8939f;
+  --color-raspberry-400: #cf4f75;
+  --color-raspberry-500: #b8325a;
+  --color-raspberry-600: #9c2549;
+  --color-raspberry-700: #7e1c3b;
+  --color-cocoa-900: #3d2329;
+  --color-cocoa-700: #5e3d45;
+  --color-cocoa-500: #8a6b72;
+  --color-cocoa-300: #bfa6ab;
+
+  --shadow-soft: 0 1px 2px rgb(94 61 69 / 0.04), 0 8px 24px -6px rgb(94 61 69 / 0.1);
+  --shadow-lift: 0 2px 4px rgb(94 61 69 / 0.05), 0 18px 40px -12px rgb(184 50 90 / 0.22);
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-cream-100 font-sans text-cocoa-900 antialiased;
+  font-weight: 400;
+}
+
+::selection {
+  background: var(--color-blush-200);
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Candle flame flicker */
+@keyframes flicker {
+  0%, 100% { transform: scale(1, 1) rotate(-1deg); opacity: 1; }
+  25% { transform: scale(0.94, 1.06) rotate(1.5deg); opacity: 0.95; }
+  50% { transform: scale(1.04, 0.95) rotate(-2deg); opacity: 1; }
+  75% { transform: scale(0.97, 1.03) rotate(1deg); opacity: 0.92; }
+}
+.flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: flicker 1.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.6); }
+  50% { opacity: 1; transform: scale(1); }
+}
+.twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.cake-paint {
+  transition: fill 450ms ease, stroke 450ms ease, stop-color 450ms ease;
+}
+
+/* Keep focused controls clear of the sticky preview and the bottom bar on small screens. */
+@media (max-width: 1023px) {
+  .step-content :is(button, input, select, textarea, label) {
+    scroll-margin-top: calc(27dvh + 6rem);
+    scroll-margin-bottom: 7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame, .twinkle { animation: none; }
+  .cake-paint { transition: none; }
+}
