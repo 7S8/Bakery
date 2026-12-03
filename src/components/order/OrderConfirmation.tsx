@@ -24,7 +24,7 @@ export function OrderConfirmation({ order, onClose, onNewDesign, onViewOrders }:
           <p className="text-center text-xs font-semibold uppercase tracking-[0.22em] text-accent-500">
             {order.status === 'sent' ? 'Order received' : 'Order saved'}
           </p>
-          <h2 className="mt-1 text-center font-display text-2xl font-semibold">Thank you, {order.customer.name.trim().split(' ')[0]}!</h2>
+          <h2 className="mt-1 text-center font-display text-4xl font-semibold">Thank you, {order.customer.name.trim().split(' ')[0]}!</h2>
           <p className="mx-auto mt-2 max-w-sm text-center text-sm text-ink-500">
             {order.status === 'sent'
               ? 'The studio has your order and will call you to confirm the details and payment.'

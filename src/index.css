@@ -1,36 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Pauline brand: Montserrat throughout, uppercase headings, burgundy red on warm cream. */
-  --font-display: "Montserrat", "Century Gothic", ui-sans-serif, sans-serif;
-  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Cormorant Garamond", "Times New Roman", serif;
+  --font-sans: "Jost", ui-sans-serif, system-ui, sans-serif;
   --font-script: "Great Vibes", cursive;
 
-  --color-cream-50: #fbf8f6;
-  --color-cream-100: #f7f2ee;
-  --color-cream-200: #efe8e3;
-  --color-sand-50: #f3ede8;
-  --color-sand-100: #e9e0d9;
-  --color-sand-200: #dccfc5;
-  --color-sand-300: #c7b6a9;
-  --color-sand-400: #a8968a;
-  /* accent-400 for selection rings; 500+ is the brand red for buttons and prices */
-  --color-accent-400: #9c2325;
-  --color-accent-500: #9c2325;
-  --color-accent-600: #812c30;
-  --color-accent-700: #752336;
-  --color-ink-900: #2b2523;
-  --color-ink-700: #4e4744;
-  --color-ink-500: #7d7470;
-  --color-ink-300: #b0a7a2;
+  /* Amirhanova Bakery: deep forest green, warm cream and brass. */
+  --color-cream-50: #fffdf8;
+  --color-cream-100: #f6f1e7;
+  --color-cream-200: #ece4d6;
+  --color-sand-50: #f2ece1;
+  --color-sand-100: #e7dfd0;
+  --color-sand-200: #d8cdb9;
+  --color-sand-300: #c2b59d;
+  --color-sand-400: #a3957c;
+  /* accent-400 is brass (selection rings, highlights); 500+ is forest green for buttons and prices */
+  --color-accent-400: #b08d57;
+  --color-accent-500: #2f4a3c;
+  --color-accent-600: #23392f;
+  --color-accent-700: #172821;
+  --color-ink-900: #1d2621;
+  --color-ink-700: #435049;
+  --color-ink-500: #76807a;
+  --color-ink-300: #aeb3ad;
 
-  /* square-ish cards, like the shop */
-  --radius-lg: 0.25rem;
-  --radius-xl: 0.375rem;
-  --radius-2xl: 0.5rem;
-
-  --shadow-soft: 0 1px 2px rgb(43 37 35 / 0.05), 0 6px 18px -8px rgb(43 37 35 / 0.12);
-  --shadow-lift: 0 2px 4px rgb(43 37 35 / 0.06), 0 16px 34px -14px rgb(43 37 35 / 0.3);
+  --shadow-soft: 0 1px 2px rgb(29 38 33 / 0.04), 0 8px 24px -8px rgb(29 38 33 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(29 38 33 / 0.05), 0 18px 40px -14px rgb(29 38 33 / 0.28);
 }
 
 html {
@@ -40,12 +35,6 @@ html {
 body {
   @apply bg-cream-100 font-sans text-ink-900 antialiased;
   font-weight: 400;
-}
-
-/* Headings in the shop's style: uppercase, semibold, slightly spaced. */
-h1.font-display, h2.font-display, h3.font-display, .font-display.heading {
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 ::selection {

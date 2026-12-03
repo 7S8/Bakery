@@ -33,7 +33,7 @@ export function makeOrderId(now = Date.now(), rand = Math.random): string {
   const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
   let suffix = ''
   for (let i = 0; i < 4; i++) suffix += alphabet[Math.floor(rand() * alphabet.length)]
-  return `YPC-${now.toString(36).slice(-4).toUpperCase()}${suffix}`
+  return `AMB-${now.toString(36).slice(-4).toUpperCase()}${suffix}`
 }
 
 export function listOrders(): OrderRecord[] {

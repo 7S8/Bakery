@@ -104,7 +104,7 @@ export default function App() {
               transition={{ duration: 0.22, ease: 'easeOut' }}
               className="pt-6"
             >
-              <h2 className="font-display text-2xl font-semibold leading-tight sm:text-3xl">{current.title}</h2>
+              <h2 className="font-display text-4xl font-semibold leading-none tracking-tight sm:text-5xl">{current.title}</h2>
               <p className="mb-7 mt-2 text-ink-500">{current.subtitle}</p>
 
               {current.id === 'structure' && <StructureStep {...stepProps} />}

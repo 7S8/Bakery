@@ -1,4 +1,4 @@
-# Your Perfect Cake — interactive cake configurator
+# Amirhanova Bakery — interactive cake configurator
 
 A mobile-first boutique cake studio where customers design a cake step by step, see it update live, watch the price recalculate and place an order.
 
