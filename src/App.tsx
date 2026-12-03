@@ -12,7 +12,6 @@ import { OrderConfirmation } from './components/order/OrderConfirmation'
 import { OrdersDrawer } from './components/order/OrdersDrawer'
 import { ColorStep } from './components/steps/ColorStep'
 import { CoatingStep } from './components/steps/CoatingStep'
-import { DecorationsStep } from './components/steps/DecorationsStep'
 import { FinishingStep } from './components/steps/FinishingStep'
 import { FrostingStep } from './components/steps/FrostingStep'
 import { ORDER_FORM_ID, ReviewStep, Spinner } from './components/steps/ReviewStep'
@@ -112,7 +111,6 @@ export default function App() {
               {current.id === 'colors' && <ColorStep {...stepProps} />}
               {current.id === 'frosting' && <FrostingStep {...stepProps} />}
               {current.id === 'coating' && <CoatingStep {...stepProps} />}
-              {current.id === 'decorations' && <DecorationsStep {...stepProps} />}
               {current.id === 'touches' && <FinishingStep {...stepProps} />}
               {current.id === 'review' && (
                 <ReviewStep

@@ -4,6 +4,7 @@ import { seeded } from '../../lib/random'
 import type { CakeDesign } from '../../types'
 import { computeLayout, insideUnit, VIEW_H, VIEW_W, type CakeLayout } from './geometry'
 import { Ctx, Pop, Sparkle, useRender, type RenderCtx } from './parts'
+import { PhotoCake } from './PhotoCake'
 import { TierBody, frontLayerItems, type LayerItem } from './Tier'
 
 interface Props {
@@ -32,6 +33,9 @@ export function CakePreview({ design, animated = true, className, title = 'Previ
   )
   const layout = useMemo(() => computeLayout(design), [design.shape, design.size, design.tiers]) // eslint-disable-line react-hooks/exhaustive-deps
   const structureKey = `${design.shape}-${design.size}-${design.tiers}`
+
+  // Round cakes are built on a real photo; other shapes and close-ups are drawn.
+  if (design.shape === 'round' && crop !== 'detail') return <PhotoCake design={design} className={className} title={title} />
 
   const cake = <Cake layout={layout} design={design} animated={animated} />
   let viewBox = `0 0 ${VIEW_W} ${VIEW_H}`
@@ -77,6 +81,7 @@ export function CakePreview({ design, animated = true, className, title = 'Previ
 }
 
 function Cake({ layout, design, animated }: { layout: CakeLayout; design: CakeDesign; animated: boolean }) {
+  const { url } = useRender()
   const { tiers } = layout
   const n = tiers.length
 
@@ -105,7 +110,7 @@ function Cake({ layout, design, animated }: { layout: CakeLayout; design: CakeDe
         )
       })}
       {[...fronts.keys()].reverse().map((i) => (
-        <g key={`front-${i}`}>
+        <g key={`front-${i}`} filter={url('cream')}>
           <AnimatePresence>
             {fronts[i].map((it) => (it.pop ? <Pop key={it.key}>{it.node}</Pop> : <g key={it.key}>{it.node}</g>))}
           </AnimatePresence>
@@ -185,6 +190,28 @@ export function Defs() {
   const { id } = useRender()
   return (
     <defs>
+      {/* Piped cream: a soft bump from the shape's own silhouette, lit from the upper left. */}
+      <filter id={id('cream')} x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.1" result="b" />
+        <feDiffuseLighting in="b" surfaceScale="2.2" diffuseConstant="1" lightingColor="#fff" result="d">
+          <feDistantLight azimuth="235" elevation="62" />
+        </feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="0.42" k2="0.63" k3="0" k4="0" result="lit" />
+        <feSpecularLighting in="b" surfaceScale="2.2" specularConstant="0.5" specularExponent="18" lightingColor="#fff" result="s">
+          <feDistantLight azimuth="235" elevation="52" />
+        </feSpecularLighting>
+        <feComposite in="lit" in2="s" operator="arithmetic" k1="0" k2="1" k3="0.35" k4="0" result="g" />
+        <feComposite in="g" in2="SourceAlpha" operator="in" />
+      </filter>
+      {/* Buttercream surface: faint spatula and scraper marks. */}
+      <filter id={id('surface')} x="-5%" y="-10%" width="110%" height="120%" colorInterpolationFilters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.012 0.05" numOctaves="3" seed="3" result="n" />
+        <feDiffuseLighting in="n" surfaceScale="0.9" diffuseConstant="1" lightingColor="#fff" result="d">
+          <feDistantLight azimuth="250" elevation="70" />
+        </feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="0.53" k2="0.5" k3="0" k4="0" result="lit" />
+        <feComposite in="lit" in2="SourceGraphic" operator="in" />
+      </filter>
       <filter id={id('shadow-blur')} x="-20%" y="-50%" width="140%" height="200%">
         <feGaussianBlur stdDeviation="5" />
       </filter>

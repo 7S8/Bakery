@@ -102,7 +102,7 @@ const borderSpacing: Record<Exclude<BorderStyleId, 'none'>, number> = {
 function PipeElement({ style, s, k, color }: { style: BorderStyleId; s: Sample; k: number; color: string }) {
   const { url } = useRender()
   const deg = (s.angle * 180) / Math.PI
-  const dark = darken(color, 0.1)
+  const dark = darken(color, 0.06)
   const tr = `translate(${s.x.toFixed(2)} ${s.y.toFixed(2)}) rotate(${deg.toFixed(1)}) scale(${k.toFixed(3)})`
   switch (style) {
     case 'shell':
@@ -152,10 +152,13 @@ function borderItems(g: TierGeom, style: BorderStyleId, color: string, where: 't
   const k0 = sizeK(g, 0.7, 1.1)
   const samples =
     where === 'top' ? resample(g.top, borderSpacing[style] * k0, true) : resample(shift(g.front, g.h - 1), borderSpacing[style] * k0 * 1.1)
+  // Hand-piped: every bead a little different in size, place and angle.
+  const rng = seeded(prefix.length * 13 + g.index * 7 + samples.length)
   return samples.map((s, i) => {
     const depth = where === 'top' ? g.depthAt(s.y) : 1
-    const k = k0 * (where === 'bottom' ? 1.12 : 0.86 + 0.14 * depth)
-    return { key: `${prefix}-${i}`, y: s.y, node: <PipeElement style={style} s={s} k={k} color={color} /> }
+    const k = k0 * (where === 'bottom' ? 1.12 : 0.86 + 0.14 * depth) * (0.9 + rng() * 0.2)
+    const j = { ...s, y: s.y + (rng() - 0.5) * 1.2 * k, angle: s.angle + (rng() - 0.5) * 0.25 }
+    return { key: `${prefix}-${i}`, y: s.y, node: <PipeElement style={style} s={j} k={k} color={color} /> }
   })
 }
 
@@ -264,21 +267,25 @@ function SideTexture({ g, design }: { g: TierGeom; design: CakeDesign }) {
 function dripPath(g: TierGeom): string {
   const rng = seeded(41 + g.index * 7)
   const k = sizeK(g, 0.7, 1.1)
-  const pts = resample(g.front, 8.5 * k)
-  const base = 6.5 * k
-  const r = 3.1 * k
+  const pts = resample(g.front, 7 * k)
+  const base = 5.5 * k
   let d = `M${pts[0].x.toFixed(1)} ${(pts[0].y - 3).toFixed(1)}`
   for (const p of pts) d += `L${p.x.toFixed(1)} ${(p.y - 3).toFixed(1)}`
+  const f = (n: number) => n.toFixed(1)
   for (let i = pts.length - 1; i >= 0; i--) {
     const p = pts[i]
-    if (i % 2 === 1 && i > 0 && i < pts.length - 1 && rng() > 0.2) {
-      const len = Math.min(g.h * 0.62, base + 6 + rng() * g.h * 0.42)
-      d += `L${(p.x + r).toFixed(1)} ${(p.y + base).toFixed(1)}`
-      d += `L${(p.x + r * 0.85).toFixed(1)} ${(p.y + len).toFixed(1)}`
-      d += `A${r} ${r} 0 0 1 ${(p.x - r * 0.85).toFixed(1)} ${(p.y + len).toFixed(1)}`
-      d += `L${(p.x - r).toFixed(1)} ${(p.y + base).toFixed(1)}`
+    if (i % 2 === 1 && i > 0 && i < pts.length - 1 && rng() > 0.15) {
+      // A drip: wide where it leaves the top, a thin neck, and a heavy round bead at the end.
+      const w = k * (2.2 + rng() * 1.6)
+      const len = Math.min(g.h * 0.7, base + 5 + Math.pow(rng(), 0.8) * g.h * 0.5)
+      const bead = w * 1.12
+      d += `C${f(p.x + w * 1.9)} ${f(p.y + base * 0.6)} ${f(p.x + w)} ${f(p.y + base + 2)} ${f(p.x + w * 0.85)} ${f(p.y + base + 4)}`
+      d += `C${f(p.x + w * 0.75)} ${f(p.y + len * 0.7)} ${f(p.x + bead)} ${f(p.y + len - bead * 1.6)} ${f(p.x + bead)} ${f(p.y + len - bead)}`
+      d += `A${f(bead)} ${f(bead * 1.05)} 0 0 1 ${f(p.x - bead)} ${f(p.y + len - bead)}`
+      d += `C${f(p.x - bead)} ${f(p.y + len - bead * 1.6)} ${f(p.x - w * 0.75)} ${f(p.y + len * 0.7)} ${f(p.x - w * 0.85)} ${f(p.y + base + 4)}`
+      d += `C${f(p.x - w)} ${f(p.y + base + 2)} ${f(p.x - w * 1.9)} ${f(p.y + base * 0.6)} ${f(p.x - w * 2.4)} ${f(p.y + base * (0.8 + rng() * 0.4))}`
     } else {
-      d += `L${p.x.toFixed(1)} ${(p.y + base + (rng() - 0.5) * 1.5).toFixed(1)}`
+      d += `L${f(p.x)} ${f(p.y + base * (0.8 + rng() * 0.5))}`
     }
   }
   return d + 'Z'
@@ -545,8 +552,12 @@ function FrontInscription({ g, design, ribbonTop }: { g: TierGeom; design: CakeD
 /* Tier body                                                           */
 /* ------------------------------------------------------------------ */
 
-export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: TierGeom; design: CakeDesign; isTop: boolean }) {
-  const { id, url, animated } = useRender()
+/**
+ * One tier. With `photo`, the body comes from a photograph underneath, so only what is
+ * piped, poured or placed on the tier is drawn.
+ */
+export function TierBody({ g, upper, design, isTop, photo = false }: { g: TierGeom; upper?: TierGeom; design: CakeDesign; isTop: boolean; photo?: boolean }) {
+  const { id, url } = useRender()
   const pal = tierPalette(design, g.index)
   const side = bandPath(g.front, 0, g.h)
   const clip = id(`side-${g.index}`)
@@ -616,8 +627,9 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
         </clipPath>
       </defs>
 
+      <g filter={url('surface')}>
       {/* Side */}
-      <path d={side} className="cake-paint" style={{ fill: pal.side }} />
+      {!photo && <path d={side} className="cake-paint" style={{ fill: pal.side }} />}
       <g clipPath={`url(#${clip})`}>
         <SideTexture g={g} design={design} />
         {ribbonTop !== null && (
@@ -630,7 +642,7 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
         )}
         {design.coating === 'drip' && (
           <g>
-            <path d={dripPath(g)} className="cake-paint" style={{ fill: design.coatingColor }} />
+            <path d={dripPath(g)} className="cake-paint" style={{ fill: design.coatingColor }} filter={url('cream')} />
             {design.finish === 'smooth' && (
               <path d={toPath(shift(g.front, 1.5))} stroke={lighten(design.coatingColor, 0.45)} strokeWidth={1.4} opacity={0.55} fill="none" />
             )}
@@ -639,24 +651,25 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
         {design.coating === 'ganache' && design.finish === 'smooth' && (
           <rect x={xs[0]} y={minY - 4} width={xs[1] - xs[0]} height={maxY - minY + 8} fill={url('gloss')} />
         )}
-        <rect x={xs[0] - 2} y={minY - 6} width={xs[1] - xs[0] + 4} height={maxY - minY + 12} fill={url(g.shape === 'square' ? 'shade-square' : 'shade-round')} />
-        <path d={side} fill={url('side-vert')} />
-        {animated && design.coating !== 'ganache' && (
-          <rect x={xs[0]} y={minY - 6} width={xs[1] - xs[0]} height={maxY - minY + 12} filter={url('grain')} opacity={0.14} style={{ mixBlendMode: 'multiply' }} />
-        )}
+        {!photo && <rect x={xs[0] - 2} y={minY - 6} width={xs[1] - xs[0] + 4} height={maxY - minY + 12} fill={url(g.shape === 'square' ? 'shade-square' : 'shade-round')} />}
+        {!photo && <path d={side} fill={url('side-vert')} />}
       </g>
       {/* light catching the front top edge */}
-      <path d={toPath(shift(g.front, 0.8))} stroke="#fff" strokeWidth={1.3} opacity={0.55} fill="none" />
+      {!photo && <path d={toPath(shift(g.front, 0.8))} stroke="#fff" strokeWidth={1.3} opacity={0.4} fill="none" />}
+      </g>
 
       {/* Bottom piping */}
-      {borderItems(g, design.borderBottom, piping, 'bottom', `bb${g.index}`).map((it) => (
-        <g key={it.key}>{it.node}</g>
-      ))}
+      <g filter={url('cream')}>
+        {borderItems(g, design.borderBottom, piping, 'bottom', `bb${g.index}`).map((it) => (
+          <g key={it.key}>{it.node}</g>
+        ))}
+      </g>
 
       {/* Decorations that live on the side */}
       <AnimatePresence>{sideDecor.map((it) => (it.pop ? <Pop key={it.key}>{it.node}</Pop> : <g key={it.key}>{it.node}</g>))}</AnimatePresence>
 
       {/* Top face */}
+      {!photo && <g filter={url('surface')}>
       <path d={toPath(g.top, true)} className="cake-paint" style={{ fill: lighten(pal.top, 0.06) }} />
       <path d={toPath(g.top, true)} fill={url('top-shine')} />
       {design.coating === 'ganache' && design.finish === 'smooth' && <path d={toPath(g.top, true)} fill={url('top-gloss')} />}
@@ -668,9 +681,10 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
         </g>
       )}
       <path d={toPath(g.top, true)} fill="none" stroke={darken(pal.top, 0.1)} strokeWidth={0.8} opacity={0.4} />
+      </g>}
 
       {/* Shadow of the tier above */}
-      {upper && <path d={toPath(shift(upper.top, upper.h + 3), true)} fill="#2a211c" opacity={0.2} filter={url('blur')} />}
+      {upper && !photo && <path d={toPath(shift(upper.top, upper.h + 3), true)} fill="#2a211c" opacity={0.2} filter={url('blur')} />}
 
       {has(design, 'sprinkles') && (
         <AnimatePresence>
@@ -681,9 +695,11 @@ export function TierBody({ g, upper, design, isTop }: { g: TierGeom; upper?: Tie
       )}
 
       {/* Back half of the top piping */}
-      {topBorder.map((it) => (
-        <g key={it.key}>{it.node}</g>
-      ))}
+      <g filter={url('cream')}>
+        {topBorder.map((it) => (
+          <g key={it.key}>{it.node}</g>
+        ))}
+      </g>
     </g>
   )
 }
