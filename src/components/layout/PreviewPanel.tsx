@@ -83,37 +83,35 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
           ) : (
             <motion.div
               key="inside"
-              className="absolute inset-0 flex items-stretch justify-center gap-4 px-4 pb-3 pt-14 lg:items-center lg:gap-6 lg:px-8 lg:pb-14"
+              className="absolute inset-0"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
             >
-              <div className="relative aspect-square h-full shrink-0 lg:aspect-auto lg:min-h-0 lg:flex-1 lg:shrink">
-                <FillingPhoto flavor={flavor} className="absolute inset-0 h-full w-full drop-shadow-[0_14px_22px_rgb(31_26_23/0.22)]" />
-              </div>
-              <div className="flex min-w-0 flex-col justify-center lg:hidden">
-                <p className="font-display text-xl font-semibold leading-tight">{filling?.label}</p>
-                <p className="mt-1 line-clamp-3 text-xs text-ink-500">{filling?.description}</p>
-              </div>
-              <div className="hidden w-56 shrink-0 lg:block">
-                <p className="font-display text-2xl font-semibold leading-tight">{filling?.label}</p>
-                <ul className="mt-3 space-y-2">
+              {/* The filling fills the frame; its name and layers sit on a dark shade at the bottom. */}
+              <FillingPhoto flavor={flavor} cover radius={0} className="absolute inset-0 h-full w-full" />
+              <div className="absolute inset-0 bg-[linear-gradient(to_top,rgb(20_26_22/0.85),rgb(20_26_22/0.2)_48%,transparent_68%)]" />
+              <div className="absolute inset-x-4 bottom-3 text-white sm:inset-x-7 sm:bottom-6">
+                <span className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#e2c58f] max-lg:hidden">Filling</span>
+                <p className="font-display text-xl font-semibold leading-tight sm:text-[38px]">{filling?.label}</p>
+                <p className="mt-0.5 line-clamp-2 text-xs text-white/85 sm:mt-1 sm:text-sm">{filling?.description}</p>
+                <ul className="mt-3 hidden flex-wrap gap-1.5 lg:flex">
                   {layerLegend(flavor).map((l) => (
-                    <li key={l.label} className="flex items-center gap-2.5 text-sm text-ink-700">
-                      <span className="h-3.5 w-3.5 shrink-0 rounded-sm border border-black/10" style={{ background: l.color }} />
+                    <li key={l.label} className="flex items-center gap-1.5 rounded-full bg-white/18 py-1 pl-1.5 pr-3 text-xs backdrop-blur-sm">
+                      <span className="h-3.5 w-3.5 shrink-0 rounded-full border border-white/30" style={{ background: l.color }} />
                       {l.label}
                     </li>
                   ))}
                 </ul>
-                <p className="mt-3 text-xs text-ink-500">Contains: {filling?.allergens}</p>
+                <p className="mt-2 text-[11px] text-white/70 max-sm:hidden">Contains: {filling?.allergens}</p>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
 
-      <div className={`relative z-10 flex items-end justify-between gap-3 p-3 sm:p-4 ${view === 'inside' ? 'max-lg:hidden' : ''}`}>
+      <div className={`relative z-10 flex items-end justify-between gap-3 p-3 sm:p-4 ${view === 'inside' ? 'hidden' : ''}`}>
         <div className="flex min-w-0 flex-wrap gap-1.5">
           <Chip>
             {size.label} · Ø {size.diameterCm} cm
