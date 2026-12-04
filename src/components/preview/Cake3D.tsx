@@ -88,10 +88,11 @@ function createStage(el: HTMLDivElement): Stage {
   // Soft studio light from the upper left, with a gentle fill.
   // High and in front, like a softbox: short soft shadows that stay under the stand.
   const key = new THREE.DirectionalLight('#fff4e6', 2.1)
-  key.position.set(-50, 90, 35)
+  key.position.set(-22, 115, 40)
   key.castShadow = true
   key.shadow.mapSize.set(2048, 2048)
-  key.shadow.radius = 8
+  key.shadow.radius = 14
+  key.shadow.blurSamples = 20
   key.shadow.bias = -0.0004
   const sc = key.shadow.camera
   sc.left = -60
@@ -109,7 +110,7 @@ function createStage(el: HTMLDivElement): Stage {
   rim.position.set(40, 30, -40)
   scene.add(rim)
 
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.ShadowMaterial({ opacity: 0.1 }))
+  const floor = new THREE.Mesh(new THREE.CircleGeometry(220, 64), new THREE.ShadowMaterial({ opacity: 0.09, color: '#5a2a38' }))
   floor.rotation.x = -Math.PI / 2
   floor.receiveShadow = true
   scene.add(floor)
@@ -578,7 +579,7 @@ function stand(R: number, H: number) {
   ].map(([x, y]) => new THREE.Vector2(x, y))
   const mesh = new THREE.Mesh(
     new THREE.LatheGeometry(prof, 128),
-    new THREE.MeshPhysicalMaterial({ color: '#f6f4f1', roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.1 }),
+    new THREE.MeshPhysicalMaterial({ color: '#fbf6f6', roughness: 0.32, clearcoat: 0.4, clearcoatRoughness: 0.3, envMapIntensity: 0.6 }),
   )
   mesh.castShadow = true
   mesh.receiveShadow = true

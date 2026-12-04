@@ -39,7 +39,8 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
   }, [restKey])
   const filling = FLAVORS.find((f) => f.id === flavor)
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[radial-gradient(120%_85%_at_50%_10%,#fffafb_0%,#f8e4e9_58%,#efcdd6_100%)] shadow-soft">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-sand-100 bg-[#f4cdd7] shadow-soft">
+      <PatisserieBackdrop />
       <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between p-3 sm:p-4">
         <span className="flex items-center gap-2 rounded-full bg-white/80 px-3 py-1.5 text-[11px] font-semibold uppercase whitespace-nowrap tracking-[0.18em] text-ink-500 backdrop-blur">
           <span className="relative flex h-2 w-2">
@@ -132,6 +133,26 @@ export function PreviewPanel({ design, total, canUndo, onUndo, onReset }: Props)
           <AnimatedPrice value={total} className="font-display text-3xl font-medium tabular-nums text-accent-600" />
         </div>
       </div>
+    </div>
+  )
+}
+
+/** A pâtisserie corner behind the 3D cake: a panelled pink wall and a marble counter. */
+function PatisserieBackdrop() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <div className="absolute inset-0 bg-[linear-gradient(180deg,#f9dfe6_0%,#f4cdd7_70%)]" />
+      {/* Wall panels with a light moulding. */}
+      <div className="absolute inset-x-[6%] top-[11%] bottom-[37%] grid grid-cols-3 gap-[4%]">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="rounded-[10px] border-2 border-white/60 shadow-[inset_0_0_0_7px_rgb(255_255_255/0.14),0_1px_0_rgb(190_120_140/0.25)]" />
+        ))}
+      </div>
+      {/* Soft light falling on the wall behind the cake. */}
+      <div className="absolute left-1/2 top-[4%] h-[70%] w-[90%] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(255_255_255/0.7),rgb(255_255_255/0.25)_55%,transparent)]" />
+      {/* Counter edge and marble top. */}
+      <div className="absolute inset-x-0 top-[66%] h-[1.6%] bg-white/80 shadow-[0_2px_4px_rgb(140_70_90/0.18)]" />
+      <div className="absolute inset-x-0 top-[67.6%] bottom-0 bg-[radial-gradient(120%_70%_at_30%_10%,rgb(255_255_255/0.9),transparent_60%),repeating-linear-gradient(115deg,transparent_0_38px,rgb(214_190_198/0.35)_39px,transparent_41px_90px),repeating-linear-gradient(70deg,transparent_0_60px,rgb(220_200_206/0.3)_61px,transparent_63px_130px),linear-gradient(#fbf6f7,#efe3e6)] shadow-[inset_0_10px_18px_-10px_rgb(120_60_80/0.35)]" />
     </div>
   )
 }
