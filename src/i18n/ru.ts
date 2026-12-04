@@ -434,4 +434,17 @@ export const RU: Record<string, string> = {
   'Blue Cloud': 'Голубое облако',
   'A tall petite cake in powder-blue buttercream, crowned with swirled cream rosettes.':
     'Высокий маленький торт в нежно-голубом креме с короной из кремовых завитков.',
+  '{d} cm': '{d} см',
+  'Little Hearts': 'Сердечки',
+  'Heart-shaped cake in rustic white cream, scattered with tiny red hearts and an inscription of your choice.':
+    'Торт-сердце в белом креме с мазками шпателя, россыпью красных сердечек и надписью на ваш выбор.',
+  'Photo Cake': 'Фото-торт',
+  'Square cake with your photo printed on top, framed by red cream rosettes.':
+    'Квадратный торт с вашей фотографией сверху в рамке из красных кремовых розочек.',
+  'Strawberry Field': 'Клубничная поляна',
+  'Big rectangular cake under a layer of fresh strawberries, with whipped cream roses all round.':
+    'Большой прямоугольный торт под слоем свежей клубники с розочками из взбитых сливок по краю.',
+  'Butterflies & Gold': 'Бабочки и золото',
+  'Half ivory with pink butterflies and pearls, half navy with sugar banknotes, split by a seam of gold leaf.':
+    'Наполовину сливочный с розовыми бабочками и жемчугом, наполовину синий с сахарными купюрами, а между ними — золотая поталь.',
 }

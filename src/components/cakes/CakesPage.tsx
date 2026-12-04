@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { READY_CAKES, type ReadyCake } from '../../data/cakes'
+import { READY_CAKES, type ReadyCake, cakeSize } from '../../data/cakes'
 import { formatPrice } from '../../lib/format'
 import { useT } from '../../i18n'
 
@@ -39,7 +39,7 @@ export function CakesPage({ onOrder }: { onOrder: (cake: ReadyCake) => void }) {
             <h2 className="mt-5 font-display text-[28px] font-medium leading-tight">{t(c.name)}</h2>
             <p className="mx-auto mt-1.5 max-w-[290px] text-sm leading-relaxed text-ink-500">{t(c.description)}</p>
             <p className="mt-1.5 text-[13px] text-ink-500">
-              {t('Ø {n} cm', { n: c.diameterCm })} · {t('Serves about {n}', { n: c.servings })}
+              {cakeSize(c, t)} · {t('Serves about {n}', { n: c.servings })}
             </p>
             <div className="mt-auto flex flex-col items-center pt-3">
               <span className="font-display text-[26px] font-medium text-accent-600">{formatPrice(c.price)}</span>

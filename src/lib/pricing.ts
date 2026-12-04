@@ -151,13 +151,13 @@ export const GROUP_LABELS: Record<PriceLine['group'], string> = {
 
 /** Price of a ready-made cake from the catalogue with the chosen filling. */
 export function priceReadyCake(
-  cake: { name: string; price: number; diameterCm: number },
+  cake: { name: string; price: number; diameterCm: number; sizeCm?: string },
   flavorId: CakeDesign['flavor'],
   fulfillment?: FulfillmentMethod,
   t: T = en,
 ): PriceBreakdown {
   const flavor = find(FLAVORS, flavorId)
-  const lines: PriceLine[] = [{ id: 'cake', group: 'base', label: t(cake.name), detail: t('Ø {n} cm', { n: cake.diameterCm }), amount: cake.price }]
+  const lines: PriceLine[] = [{ id: 'cake', group: 'base', label: t(cake.name), detail: cake.sizeCm ? t('{d} cm', { d: cake.sizeCm }) : t('Ø {n} cm', { n: cake.diameterCm }), amount: cake.price }]
   if (flavor.price) lines.push({ id: 'flavor', group: 'base', label: t(flavor.label), detail: tierWord(t, 1), amount: flavor.price })
   const subtotal = round2(lines.reduce((s, l) => s + l.amount, 0))
   if (fulfillment === 'delivery') lines.push({ id: 'delivery', group: 'fulfillment', label: t('Delivery'), amount: DELIVERY_FEE })
