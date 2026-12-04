@@ -1,5 +1,6 @@
 import type { CakeDesign, FlavorId } from '../types'
 import { DEFAULT_DESIGN } from './defaults'
+import { en, type T } from '../i18n'
 
 /** A finished cake from the catalogue, ordered as it is shown in the photo. */
 export interface ReadyCake {
@@ -11,6 +12,8 @@ export interface ReadyCake {
   /** Price of the cake in roubles, before any filling surcharge. */
   price: number
   diameterCm: number
+  /** Width × length for square and rectangular cakes, shown instead of the diameter. */
+  sizeCm?: string
   servings: number
   /** Filling it comes with unless the customer picks another one. */
   flavor: FlavorId
@@ -93,4 +96,77 @@ export const READY_CAKES: ReadyCake[] = [
       borderBottom: 'shell',
     }),
   },
+  {
+    id: 'little-hearts',
+    name: 'Little Hearts',
+    description: 'Heart-shaped cake in rustic white cream, scattered with tiny red hearts and an inscription of your choice.',
+    photo: 'cakes/little-hearts.webp',
+    price: 5900,
+    diameterCm: 20,
+    servings: 12,
+    flavor: 'vanilla-berries',
+    design: design({
+      shape: 'heart',
+      tierColors: ['#FCFBF8', '#FCFBF8', '#FCFBF8'],
+      frosting: 'palette',
+      inscription: { text: 'С возвращением!', color: '#8E1B2E', placement: 'top', font: 'script' },
+    }),
+  },
+  {
+    id: 'photo-roses',
+    name: 'Photo Cake',
+    description: 'Square cake with your photo printed on top, framed by red cream rosettes.',
+    photo: 'cakes/photo-roses.webp',
+    price: 7500,
+    diameterCm: 20,
+    sizeCm: '20 × 20',
+    servings: 14,
+    flavor: 'black-forest',
+    design: design({
+      shape: 'square',
+      tierColors: ['#2A1A1A', '#2A1A1A', '#2A1A1A'],
+      pipingColor: '#B3121F',
+      borderTop: 'rosettes',
+      borderBottom: 'shell',
+    }),
+  },
+  {
+    id: 'strawberry-field',
+    name: 'Strawberry Field',
+    description: 'Big rectangular cake under a layer of fresh strawberries, with whipped cream roses all round.',
+    photo: 'cakes/strawberry-field.webp',
+    price: 9500,
+    diameterCm: 30,
+    sizeCm: '30 × 20',
+    servings: 24,
+    flavor: 'vanilla-berries',
+    design: design({
+      shape: 'square',
+      size: 'large',
+      tierColors: ['#FCFBF8', '#FCFBF8', '#FCFBF8'],
+      borderTop: 'rosettes',
+      borderBottom: 'shell',
+      decorations: ['strawberries'],
+    }),
+  },
+  {
+    id: 'butterflies-gold',
+    name: 'Butterflies & Gold',
+    description: 'Half ivory with pink butterflies and pearls, half navy with sugar banknotes, split by a seam of gold leaf.',
+    photo: 'cakes/butterflies-gold.webp',
+    price: 8900,
+    diameterCm: 18,
+    servings: 12,
+    flavor: 'vanilla-berries',
+    design: design({
+      size: 'small',
+      decorations: ['butterflies', 'pearls', 'gold-leaf'],
+      decorationColors: { ...DEFAULT_DESIGN.decorationColors, butterflies: '#E9A2B4' },
+    }),
+  },
 ]
+
+/** "Ø 20 cm" for round cakes, "30 × 20 cm" for square and rectangular ones. */
+export function cakeSize(cake: Pick<ReadyCake, 'diameterCm' | 'sizeCm'>, t: T = en): string {
+  return cake.sizeCm ? t('{d} cm', { d: cake.sizeCm }) : t('Ø {n} cm', { n: cake.diameterCm })
+}

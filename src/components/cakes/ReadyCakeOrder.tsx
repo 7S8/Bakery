@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import type { ReadyCake } from '../../data/cakes'
+import { cakeSize, type ReadyCake } from '../../data/cakes'
 import { FLAVORS } from '../../data/options'
 import { allergens, useT } from '../../i18n'
 import { formatPrice } from '../../lib/format'
@@ -74,7 +74,7 @@ function Form({ cake, customer, onCustomerChange, onClose, onOrdered }: Props & 
         <div className="min-w-0 flex-1">
           <h2 className="font-display text-[28px] font-medium leading-tight">{t(cake.name)}</h2>
           <p className="text-sm text-ink-500">
-            {t('Ø {n} cm', { n: cake.diameterCm })} · {t('Serves about {n}', { n: cake.servings })}
+            {cakeSize(cake, t)} · {t('Serves about {n}', { n: cake.servings })}
           </p>
           <p className="mt-1 font-display text-2xl font-medium text-accent-600">{formatPrice(pricing.subtotal)}</p>
         </div>
